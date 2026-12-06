@@ -5,7 +5,7 @@ import argparse
 from datetime import datetime, timezone
 import hashlib
 import json
-from pathlib import Path, PurePosixPath
+from pathlib import Path, PurePosixPath, PureWindowsPath
 import re
 import shutil
 import subprocess
@@ -27,6 +27,9 @@ def read(path):
 def check_files(root, files):
     root = Path(root).resolve()
     for name, expected in files.items():
+        relative = PurePosixPath(name)
+        if relative.is_absolute() or relative.as_posix() != name or '..' in relative.parts or PureWindowsPath(name).anchor or '\\' in name:
+            raise ValueError('Expected a relative manifest path: ' + name)
         path = (root/name).resolve()
         if not path.is_relative_to(root) or not path.is_file() or sha(path) != expected:
             raise ValueError('Bound file differs: ' + name)
@@ -76,15 +79,25 @@ def main():
                            ('configs/m5_archive_review_20261206.json', raw_record['config_sha256'])]:
         if sha(ROOT/name) != expected:
             raise ValueError('Raw review predates current code/config: ' + name)
-    for path in (figures/'config/code').glob('*.py'):
+    code_names = [Path(name).name for name in figure_manifest['files']
+                  if Path(name).parent == Path('config/code') and name.endswith('.py')]
+    for name in code_names:
+        path = figures/'config/code'/name
         if sha(path) != sha(ROOT/'scripts'/path.name):
             raise ValueError('Figures predate current code: ' + path.name)
     git = shutil.which('git')
     commit = subprocess.check_output([git, '-C', str(ROOT), 'rev-parse', 'HEAD'], text=True).strip() if git else None
     target.mkdir(parents=True, exist_ok=False)
-    shutil.copytree(figures, target/figure_relative)
-    shutil.copytree(audit, target/audit_relative)
-    scripts = [p.name for p in (figures/'config/code').glob('*.py')]
+    for source, relative, files, receipt in [
+        (figures, figure_relative, figure_manifest['files'], 'reports/figure_manifest.json'),
+        (audit, audit_relative, raw_record['output_sha256'], 'verification.json'),
+    ]:
+        for name in [*files, receipt]:
+            dest = target/relative/name
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(source/name, dest)
+        check_files(target/relative, files)
+    scripts = code_names.copy()
     scripts += ['m5_archive_review.py', 'test_m5_archive_review.py', 'package_m5_review.py']
     for name in scripts:
         dest = target/'scripts'/name
@@ -97,9 +110,11 @@ def main():
     spec = read(ROOT/'configs/m5_results_20261204.json')
     for label, key in [('E1', 'e1'), ('Qwen', 'qwen')]:
         relative = (ROOT/'configs'/spec[key]['path']).resolve().relative_to(ROOT)
-        shutil.copytree(figures/'sources'/label, target/relative)
+        shutil.copytree(target/figure_relative/'sources'/label, target/relative)
     evidence = 'deliverables/m5_review_followup_20261206'
-    shutil.copytree(ROOT/evidence, target/evidence)
+    (target/evidence).mkdir(parents=True)
+    for name in ('archive_review.json', 'figure_check.json', 'm5_tests.txt', 'notebook_structure.txt'):
+        shutil.copyfile(ROOT/evidence/name, target/evidence/name)
     documents = ['deliverables/M5_REVIEW_FOLLOWUP_20261206.md', 'deliverables/M5_notes.md',
                  'deliverables/M5_RESULTS_HANDOFF_20261204.md', 'docs/M5_RESULTS_WORKFLOW.md']
     source_hashes = {}

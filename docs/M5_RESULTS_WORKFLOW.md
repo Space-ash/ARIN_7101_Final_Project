@@ -23,10 +23,10 @@
 & .\.venv\Scripts\python.exe -X utf8 -m unittest discover -s scripts -p "test_m5*.py"
 & .\.venv\Scripts\python.exe -X utf8 scripts/validate_release.py
 
-& .\.venv\Scripts\python.exe -X utf8 scripts/m5_pipeline.py --source-run configs/m5_results_20261204.json --render-id m5_closeout_check
+& .\.venv\Scripts\python.exe -X utf8 scripts/m5_pipeline.py --source-run configs/m5_results_20261204.json --render-id m5_closeout_20261206
 ```
 
-最后一条命令生成 `outputs/m5_results/m5_closeout_check/index.html`。当前交付使用 `m5_closeout_20261206`；自行复现时使用尚不存在的 `render-id`。程序拒绝覆盖已有交付。检查和生成是两个步骤，单跑测试不会在项目输出区产生正式图表。
+最后一条命令生成 `outputs/m5_results/m5_closeout_20261206/index.html`。当前交付使用 `m5_closeout_20261206`；自行复现时使用尚不存在的 `render-id`。程序拒绝覆盖已有交付。检查和生成是两个步骤，单跑测试不会在项目输出区产生正式图表。
 
 Notebook 的 M5 检查单元仍保留开发来源作为默认值。查看当前正式结果时，将 `M5_SOURCE_RUN` 设置为 `_m5_root / "configs/m5_results_20261204.json"`，填写新的 `M5_RENDER_ID` 并打开 `M5_RENDER`。运行后恢复开关并清空输出。无需修改或运行 M1–M4 单元。
 
@@ -80,7 +80,7 @@ foreach ($entry in $archiveSpec.archives.PSObject.Properties) {
         Invoke-WebRequest -Uri $entry.Value.download_url -OutFile $packagePath
     }
 }
-& .\.venv\Scripts\python.exe -X utf8 scripts/m5_archive_review.py --archives-dir $archiveDir --output-dir outputs/m5_closeout_20261206/raw_review_check
+& .\.venv\Scripts\python.exe -X utf8 scripts/m5_archive_review.py --archives-dir $archiveDir --output-dir outputs/m5_closeout_20261206/raw_review
 ```
 
 输出目录必须是新目录。脚本只读 ZIP，不执行归档代码：核对 ZIP/成员哈希、E1 公开历史真值、四臂与所选臂、对话均值、E2 选臂比例和配对差、E3 阶段与累计均值，以及补充包来源。千问本轮只作接收、哈希及冻结来源绑定检查。M3 正式统计验收、四臂算法重新执行和千问原始响应重评分不属于该脚本的结论。
