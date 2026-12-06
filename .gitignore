@@ -29,3 +29,7 @@ outputs/
 *.mp4
 *.mov
 *.mkv
+
+# Keep executed verification logs in these versioned evidence packages.
+!/deliverables/m4_grouped_results_20261206/*.log
+!/deliverables/m4_m5_package_review_20261206/logs/*.log

@@ -1,0 +1,60 @@
+{
+  "analysis": "m4-grouped-accuracy-v1",
+  "run_type": "original_E1",
+  "primary_partition": "window3",
+  "sources": {
+    "receipt": "D:\\WorkSpace\\StatProject\\outputs\\m4_direct_formal\\outputs\\formal\\m4_e1_formal_20261203_v1\\manifest.json",
+    "receipt_sha256": "f8334a0b11118cf6a693a0f5227413779ae0d5f9dd594b11887178b03fc6ac1d",
+    "files": {
+      "tables/evaluation_outcomes.csv": "4eca8a40a4e6d5d6f0ec9fba9483b638150081c1a57a469d66225fa8749566be",
+      "tables/replay.csv": "8b8bbfa4ca759190fa0ec90ebeb77a4681408dde6f290b9dd82cdc42ef8724c1",
+      "data/evaluation_dialogues.jsonl.gz": "35cdab895c87c1fb63360781e33b15707de15fb3a602f4011bdc5ba2f96995ac",
+      "tables/method_summary.csv": "51f73e9078a6872c0f180d03113d6fd4d1a9fd56405af984576ba441cbc3c267"
+    },
+    "run_id": "m4_e1_formal_20261203_v1"
+  },
+  "source_code_sha256": "69f41414e836cffde1b0ca6c6941502712da83ebadfa89fcf9040c66a40f8b6b",
+  "questions": 18000,
+  "outcomes": 72000,
+  "replay_rows": 252000,
+  "algorithm_seeds": [
+    17,
+    37
+  ],
+  "new_api_calls": 0,
+  "dialogues_by_scenario": {
+    "abrupt": 30,
+    "stable": 30
+  },
+  "bootstrap": {
+    "unit": "paired full dialogue",
+    "resamples": 10000,
+    "seed": 20261210,
+    "quantiles": [
+      0.025,
+      0.975
+    ],
+    "family_adjusted": false
+  },
+  "definitions": {
+    "accuracy": "Question mean within algorithm seed; mean seeds; equal mean dialogues.",
+    "harmonic_accuracy": "Harmonic mean of dialogue-averaged group accuracies; any zero gives zero.",
+    "worst_group_accuracy": "Minimum dialogue-averaged group accuracy; reselect group in each bootstrap draw.",
+    "window_group": "Shared recent_short and recent_long evidence coverage, independent of chosen policy and y.",
+    "net_utility": "Archived cost-sensitive net utility, retained as a main measure; not the harmonic score."
+  },
+  "interpretation": "Exploratory supplementary analysis; no significance or confirmatory claim.",
+  "zero_group_caution": "Empirical zero and a degenerate bootstrap interval do not establish population accuracy is zero.",
+  "original_summary_max_abs_errors": {
+    "accuracy": 3.3306690738754696e-16,
+    "mean_cost": 2.842170943040401e-14,
+    "net_utility": 2.220446049250313e-16
+  },
+  "files": {
+    "tables/summary.csv": "4f88d87bf0f16a6e1b62ea111cc8a941d9c3b0b4c050f1acf8729541393c01f8",
+    "tables/groups.csv": "60315257ed2a84b59f614484e3dab24583bc594d5054d9da637e38c6bd93e07a",
+    "tables/contrasts.csv": "d24ca79f9cd4d8215e7b1439ed89f1d64ec04f47ab7f50106c9e0dcb20b1308e",
+    "tables/support.csv": "b68c6f264e679d7a4ba94315e43fee645c0301531ee90160c976cb3472c8fb4e",
+    "tables/question_groups.csv.gz": "e8b3d1788cee1d96e8ef165cae15bbec3af3c0a5bf3425107890cbedbf495821"
+  }
+}

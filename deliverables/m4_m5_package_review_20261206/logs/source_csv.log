@@ -1,0 +1,4 @@
+PACKAGE PASS: 153 file hashes; original figure evidence retained.
+SOURCE CHECK PASS: 78 bound source files; dialogue-level means and supported intervals verified.
+FIGURE CSV PASS: all 10 figure tables match verified calculations.
+SCOPE: compact-table review; raw trajectories and human acceptance remain outside this check.

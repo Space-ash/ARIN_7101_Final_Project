@@ -1,0 +1,13 @@
+scenario,partition,primary,contrast,metric,dialogues,LaplaceCTS,RuleRouter,difference,low_95,high_95,interpretation
+balanced_windows,window3,False,LaplaceCTS_minus_RuleRouter,accuracy,30,0.5334444444444445,0.46211111111111125,0.07133333333333325,0.06572222222222224,0.07677777777777783,exploratory; no multiplicity adjustment
+balanced_windows,window3,False,LaplaceCTS_minus_RuleRouter,harmonic_accuracy,30,0.5203295147025838,0.37471312584573746,0.14561638885684636,0.13810619829880036,0.15284260432628768,exploratory; no multiplicity adjustment
+balanced_windows,window3,False,LaplaceCTS_minus_RuleRouter,worst_group_accuracy,30,0.45233333333333337,0.2946666666666667,0.15766666666666668,0.14499999999999996,0.17149999999999999,exploratory; no multiplicity adjustment
+balanced_windows,window3,False,LaplaceCTS_minus_RuleRouter,net_utility,30,0.3213675130208333,0.31098654513888896,0.010380967881944314,0.004998620605468773,0.015483464898003448,exploratory; no multiplicity adjustment
+balanced_windows,window_cue6,True,LaplaceCTS_minus_RuleRouter,accuracy,30,0.5334444444444445,0.46211111111111125,0.07133333333333325,0.06572222222222224,0.07677777777777783,exploratory; no multiplicity adjustment
+balanced_windows,window_cue6,True,LaplaceCTS_minus_RuleRouter,harmonic_accuracy,30,0.517951299494963,0.0,0.517951299494963,0.5081412671581255,0.5270854030433599,exploratory; no multiplicity adjustment
+balanced_windows,window_cue6,True,LaplaceCTS_minus_RuleRouter,worst_group_accuracy,30,0.41133333333333344,0.0,0.41133333333333344,0.38699166666666657,0.4336666666666667,exploratory; no multiplicity adjustment
+balanced_windows,window_cue6,True,LaplaceCTS_minus_RuleRouter,net_utility,30,0.3213675130208333,0.31098654513888896,0.010380967881944314,0.004998620605468773,0.015483464898003448,exploratory; no multiplicity adjustment
+balanced_windows,window_cue_conflict12,False,LaplaceCTS_minus_RuleRouter,accuracy,30,0.5334444444444445,0.46211111111111125,0.07133333333333325,0.06572222222222224,0.07677777777777783,exploratory; no multiplicity adjustment
+balanced_windows,window_cue_conflict12,False,LaplaceCTS_minus_RuleRouter,harmonic_accuracy,30,0.29502204362206824,0.0,0.29502204362206824,0.27510103361972904,0.310710224682304,exploratory; no multiplicity adjustment
+balanced_windows,window_cue_conflict12,False,LaplaceCTS_minus_RuleRouter,worst_group_accuracy,30,0.10733333333333336,0.0,0.10733333333333336,0.086,0.128,exploratory; no multiplicity adjustment
+balanced_windows,window_cue_conflict12,False,LaplaceCTS_minus_RuleRouter,net_utility,30,0.3213675130208333,0.31098654513888896,0.010380967881944314,0.004998620605468773,0.015483464898003448,exploratory; no multiplicity adjustment

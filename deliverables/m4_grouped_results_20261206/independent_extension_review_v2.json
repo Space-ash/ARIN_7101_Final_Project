@@ -1,0 +1,491 @@
+{
+  "passed": true,
+  "scope": "Independent offline technical review of new balanced extension; not member acceptance",
+  "implementation": "No import of m4_grouped_metrics or m4_balanced_task; independent regex truth parser, suffix reconstruction and pandas/numpy aggregation",
+  "verifier_code_sha256": "ea7092dc8b7c7ef3fe8e627345689310d77ef9510d193ce68a5532ac94cf8e4d",
+  "source_manifest_sha256": "7a267545a006a7ab39a2f4b25d752361e2f0a49cf03d1942b907442a230f878a",
+  "analysis_receipt_sha256": "98266ff2ae2e3ec46e332cadaa3cc729bd9f7e446b261ff95ea0e490402bedeb",
+  "source_files": {
+    "data/dialogues.jsonl.gz": "7ad7979c49ba912d9343a3c09cf7e72f47295f018eee3986835508ab0e0fec55",
+    "tables/outcomes.csv.gz": "9381b658392ad525067b3a5d54bbbf6deb0ce6896106a50a5e4669c816c18e06",
+    "tables/replay.csv.gz": "155c7b0ab06573b23548fe6c074d27a930e488ebccee00b5ccd6719819037e3a"
+  },
+  "checks": {
+    "dialogues": 30,
+    "questions": 9000,
+    "four_arm_rows": 36000,
+    "replay_rows": 36000,
+    "independently_reconstructed_truth_questions": 9000,
+    "independently_reconstructed_window_questions": 9000,
+    "per_block_cells": 1800,
+    "questions_per_block_cell": 5,
+    "questions_per_dialogue_primary_group": 50,
+    "source_and_analysis_manifest_hashes": "all matched",
+    "bootstrap_draws": 10000,
+    "bootstrap_unit": "paired complete dialogue",
+    "max_abs_metric_and_interval_error": 1.1102230246251565e-16,
+    "new_api_calls": 0
+  },
+  "primary_metrics": [
+    {
+      "method": "LaplaceCTS",
+      "accuracy": 0.5334444444444445,
+      "harmonic_accuracy": 0.517951299494963,
+      "worst_group_accuracy": 0.41133333333333344,
+      "net_utility": 0.3213675130208333,
+      "mean_cost": 217.1667777777778,
+      "weakest_groups": [
+        "beyond_long|pronoun"
+      ]
+    },
+    {
+      "method": "RuleRouter",
+      "accuracy": 0.46211111111111125,
+      "harmonic_accuracy": 0.0,
+      "worst_group_accuracy": 0.0,
+      "net_utility": 0.31098654513888896,
+      "mean_cost": 154.75155555555554,
+      "weakest_groups": [
+        "long_only|pronoun",
+        "beyond_long|pronoun"
+      ]
+    }
+  ],
+  "primary_group_accuracies": [
+    {
+      "method": "LaplaceCTS",
+      "group": "short|pronoun",
+      "accuracy": 0.6576666666666667
+    },
+    {
+      "method": "LaplaceCTS",
+      "group": "short|explicit",
+      "accuracy": 0.6519999999999998
+    },
+    {
+      "method": "LaplaceCTS",
+      "group": "long_only|pronoun",
+      "accuracy": 0.46199999999999997
+    },
+    {
+      "method": "LaplaceCTS",
+      "group": "long_only|explicit",
+      "accuracy": 0.5243333333333333
+    },
+    {
+      "method": "LaplaceCTS",
+      "group": "beyond_long|pronoun",
+      "accuracy": 0.41133333333333344
+    },
+    {
+      "method": "LaplaceCTS",
+      "group": "beyond_long|explicit",
+      "accuracy": 0.4933333333333334
+    },
+    {
+      "method": "RuleRouter",
+      "group": "short|pronoun",
+      "accuracy": 1.0
+    },
+    {
+      "method": "RuleRouter",
+      "group": "short|explicit",
+      "accuracy": 0.5866666666666664
+    },
+    {
+      "method": "RuleRouter",
+      "group": "long_only|pronoun",
+      "accuracy": 0.0
+    },
+    {
+      "method": "RuleRouter",
+      "group": "long_only|explicit",
+      "accuracy": 0.5966666666666666
+    },
+    {
+      "method": "RuleRouter",
+      "group": "beyond_long|pronoun",
+      "accuracy": 0.0
+    },
+    {
+      "method": "RuleRouter",
+      "group": "beyond_long|explicit",
+      "accuracy": 0.5893333333333334
+    }
+  ],
+  "primary_contrasts": [
+    {
+      "metric": "accuracy",
+      "difference": 0.07133333333333325,
+      "low_95": 0.06572222222222224,
+      "high_95": 0.07677777777777772
+    },
+    {
+      "metric": "harmonic_accuracy",
+      "difference": 0.517951299494963,
+      "low_95": 0.5081412671581254,
+      "high_95": 0.5270854030433599
+    },
+    {
+      "metric": "worst_group_accuracy",
+      "difference": 0.41133333333333344,
+      "low_95": 0.3869916666666666,
+      "high_95": 0.43366666666666676
+    },
+    {
+      "metric": "net_utility",
+      "difference": 0.010380967881944314,
+      "low_95": 0.004998620605468832,
+      "high_95": 0.0154834648980035
+    }
+  ],
+  "four_arm_answerability_by_group": [
+    {
+      "window": "beyond_long",
+      "cue": "explicit",
+      "questions": 1500,
+      "answerable": 961,
+      "answerability": 0.6406666666666667
+    },
+    {
+      "window": "beyond_long",
+      "cue": "pronoun",
+      "questions": 1500,
+      "answerable": 883,
+      "answerability": 0.5886666666666667
+    },
+    {
+      "window": "long_only",
+      "cue": "explicit",
+      "questions": 1500,
+      "answerable": 1500,
+      "answerability": 1.0
+    },
+    {
+      "window": "long_only",
+      "cue": "pronoun",
+      "questions": 1500,
+      "answerable": 1500,
+      "answerability": 1.0
+    },
+    {
+      "window": "short",
+      "cue": "explicit",
+      "questions": 1500,
+      "answerable": 1500,
+      "answerability": 1.0
+    },
+    {
+      "window": "short",
+      "cue": "pronoun",
+      "questions": 1500,
+      "answerable": 1500,
+      "answerability": 1.0
+    }
+  ],
+  "evidence_ages": [
+    {
+      "window": "beyond_long",
+      "min": 25,
+      "max": 26
+    },
+    {
+      "window": "long_only",
+      "min": 6,
+      "max": 10
+    },
+    {
+      "window": "short",
+      "min": 3,
+      "max": 3
+    }
+  ],
+  "arm_shares": [
+    {
+      "method": "LaplaceCTS",
+      "arm": "recent_long",
+      "count": 601,
+      "share": 0.03338888888888889
+    },
+    {
+      "method": "LaplaceCTS",
+      "arm": "recent_short",
+      "count": 2976,
+      "share": 0.16533333333333333
+    },
+    {
+      "method": "LaplaceCTS",
+      "arm": "resolved_tfidf",
+      "count": 10986,
+      "share": 0.6103333333333333
+    },
+    {
+      "method": "LaplaceCTS",
+      "arm": "tfidf",
+      "count": 3437,
+      "share": 0.19094444444444444
+    },
+    {
+      "method": "RuleRouter",
+      "arm": "recent_short",
+      "count": 9000,
+      "share": 0.5
+    },
+    {
+      "method": "RuleRouter",
+      "arm": "resolved_tfidf",
+      "count": 9000,
+      "share": 0.5
+    }
+  ],
+  "block_trends": [
+    {
+      "method": "LaplaceCTS",
+      "block": 1,
+      "y": 0.6058333333333333,
+      "utility": 0.4076302083333333,
+      "cost": 202.96
+    },
+    {
+      "method": "LaplaceCTS",
+      "block": 2,
+      "y": 0.5480555555555555,
+      "utility": 0.33290011935763886,
+      "cost": 220.31916666666666
+    },
+    {
+      "method": "LaplaceCTS",
+      "block": 3,
+      "y": 0.5130555555555556,
+      "utility": 0.29663167317708333,
+      "cost": 221.61805555555557
+    },
+    {
+      "method": "LaplaceCTS",
+      "block": 4,
+      "y": 0.5061111111111111,
+      "utility": 0.29028672960069446,
+      "cost": 221.00416666666666
+    },
+    {
+      "method": "LaplaceCTS",
+      "block": 5,
+      "y": 0.49416666666666664,
+      "utility": 0.2793888346354167,
+      "cost": 219.9325
+    },
+    {
+      "method": "RuleRouter",
+      "block": 1,
+      "y": 0.5655555555555556,
+      "utility": 0.4144753689236111,
+      "cost": 154.7061111111111
+    },
+    {
+      "method": "RuleRouter",
+      "block": 2,
+      "y": 0.44666666666666666,
+      "utility": 0.29550726996527776,
+      "cost": 154.78722222222223
+    },
+    {
+      "method": "RuleRouter",
+      "block": 3,
+      "y": 0.43777777777777777,
+      "utility": 0.2866482204861111,
+      "cost": 154.75666666666666
+    },
+    {
+      "method": "RuleRouter",
+      "block": 4,
+      "y": 0.43666666666666665,
+      "utility": 0.2855251736111111,
+      "cost": 154.76888888888888
+    },
+    {
+      "method": "RuleRouter",
+      "block": 5,
+      "y": 0.42388888888888887,
+      "utility": 0.2727766927083334,
+      "cost": 154.7388888888889
+    }
+  ],
+  "twelve_cell_accuracies": [
+    {
+      "method": "LaplaceCTS",
+      "window": "beyond_long",
+      "cue": "explicit",
+      "conflict": "none",
+      "accuracy": 0.8306666666666668
+    },
+    {
+      "method": "LaplaceCTS",
+      "window": "beyond_long",
+      "cue": "explicit",
+      "conflict": "updated",
+      "accuracy": 0.156
+    },
+    {
+      "method": "LaplaceCTS",
+      "window": "beyond_long",
+      "cue": "pronoun",
+      "conflict": "none",
+      "accuracy": 0.7153333333333334
+    },
+    {
+      "method": "LaplaceCTS",
+      "window": "beyond_long",
+      "cue": "pronoun",
+      "conflict": "updated",
+      "accuracy": 0.10733333333333334
+    },
+    {
+      "method": "LaplaceCTS",
+      "window": "long_only",
+      "cue": "explicit",
+      "conflict": "none",
+      "accuracy": 0.874
+    },
+    {
+      "method": "LaplaceCTS",
+      "window": "long_only",
+      "cue": "explicit",
+      "conflict": "updated",
+      "accuracy": 0.17466666666666666
+    },
+    {
+      "method": "LaplaceCTS",
+      "window": "long_only",
+      "cue": "pronoun",
+      "conflict": "none",
+      "accuracy": 0.756
+    },
+    {
+      "method": "LaplaceCTS",
+      "window": "long_only",
+      "cue": "pronoun",
+      "conflict": "updated",
+      "accuracy": 0.168
+    },
+    {
+      "method": "LaplaceCTS",
+      "window": "short",
+      "cue": "explicit",
+      "conflict": "none",
+      "accuracy": 1.0
+    },
+    {
+      "method": "LaplaceCTS",
+      "window": "short",
+      "cue": "explicit",
+      "conflict": "updated",
+      "accuracy": 0.30400000000000005
+    },
+    {
+      "method": "LaplaceCTS",
+      "window": "short",
+      "cue": "pronoun",
+      "conflict": "none",
+      "accuracy": 0.968
+    },
+    {
+      "method": "LaplaceCTS",
+      "window": "short",
+      "cue": "pronoun",
+      "conflict": "updated",
+      "accuracy": 0.3473333333333333
+    },
+    {
+      "method": "RuleRouter",
+      "window": "beyond_long",
+      "cue": "explicit",
+      "conflict": "none",
+      "accuracy": 1.0
+    },
+    {
+      "method": "RuleRouter",
+      "window": "beyond_long",
+      "cue": "explicit",
+      "conflict": "updated",
+      "accuracy": 0.17866666666666667
+    },
+    {
+      "method": "RuleRouter",
+      "window": "beyond_long",
+      "cue": "pronoun",
+      "conflict": "none",
+      "accuracy": 0.0
+    },
+    {
+      "method": "RuleRouter",
+      "window": "beyond_long",
+      "cue": "pronoun",
+      "conflict": "updated",
+      "accuracy": 0.0
+    },
+    {
+      "method": "RuleRouter",
+      "window": "long_only",
+      "cue": "explicit",
+      "conflict": "none",
+      "accuracy": 1.0
+    },
+    {
+      "method": "RuleRouter",
+      "window": "long_only",
+      "cue": "explicit",
+      "conflict": "updated",
+      "accuracy": 0.19333333333333333
+    },
+    {
+      "method": "RuleRouter",
+      "window": "long_only",
+      "cue": "pronoun",
+      "conflict": "none",
+      "accuracy": 0.0
+    },
+    {
+      "method": "RuleRouter",
+      "window": "long_only",
+      "cue": "pronoun",
+      "conflict": "updated",
+      "accuracy": 0.0
+    },
+    {
+      "method": "RuleRouter",
+      "window": "short",
+      "cue": "explicit",
+      "conflict": "none",
+      "accuracy": 1.0
+    },
+    {
+      "method": "RuleRouter",
+      "window": "short",
+      "cue": "explicit",
+      "conflict": "updated",
+      "accuracy": 0.17333333333333334
+    },
+    {
+      "method": "RuleRouter",
+      "window": "short",
+      "cue": "pronoun",
+      "conflict": "none",
+      "accuracy": 1.0
+    },
+    {
+      "method": "RuleRouter",
+      "window": "short",
+      "cue": "pronoun",
+      "conflict": "updated",
+      "accuracy": 1.0
+    }
+  ],
+  "interpretation_notes": [
+    "Group membership is shared across policies and derived from evidence placement, cue text and public prior versions, never from correctness.",
+    "Equal-window quotas make the short-covered share one third, while RuleRouter still chooses the short arm for all pronoun queries (one half).",
+    "A zero observed group makes harmonic and weakest-group scores zero; a degenerate empirical interval is not a population-zero claim.",
+    "This synthetic frozen-policy comparison does not establish general superiority or causal attribution to one changed generator factor.",
+    "The harmonic score is correctness-based, not the archived cost-sensitive net utility; both remain reported.",
+    "Independent technical reconstruction does not replace M3/M5 acceptance."
+  ]
+}

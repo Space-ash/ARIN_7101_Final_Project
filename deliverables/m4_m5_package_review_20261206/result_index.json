@@ -1,0 +1,19 @@
+{
+  "date": "2026-12-06",
+  "scope": "Original M5 review package, unrelated to the new E1 extension",
+  "source_zip_sha256": "af2540a08c05170072b5a5744b9bf6448966486e45abe6b7b96aac7f1bc04d01",
+  "files": {
+    "logs/integrity.log": "91ac972b63b351d68409fdfd5f6ca91b03db887a5625164e9adb9a82b00b7f0d",
+    "logs/numeric_review.log": "b7c53800d962a678670d7e7be55695eb16834ba3a731f7adbe82e54d0b6f8914",
+    "logs/regression_tests.log": "25e17a5d8feaef916fdd5b4147ee50bb3387fbb27eba920aae2c14d8af72328c",
+    "logs/source_csv.log": "b3d81b2ab4e626f678424eae149dd0578914c1f1404bc0bbf865f3e5b85e15e4",
+    "numeric_review.json": "ba97933622b7ac8a17ef0935a7e9236bcd85a68323effc5703585ccbf6d6f9c2",
+    "NUMERIC_REVIEW.md": "1630cb66dffe2737f8231544d31f138f2367206338249f1377015cd014773cdf",
+    "package_checks.json": "3daa133be6e12b2bc838c45252bff3d7a907e8784a036dca8493e4406fa18075",
+    "review_numeric.py": "a5fd6c46efd871bd738e9dea7330ce33c287721b614e721aa1c5673ea50c7ced",
+    "visual_review.md": "dc26b1115828f4b9834d5c973c747abb7e71cb442767953af840f77d2d63d979"
+  },
+  "status": "technical_numeric_and_PNG_review_passed",
+  "human_signature": false,
+  "new_api_calls": 0
+}

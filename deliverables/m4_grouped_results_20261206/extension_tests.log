@@ -1,0 +1,16 @@
+test_complete_equal_cells_and_reconstructed_truth (test_m4_balanced_task.BalancedTaskTests.test_complete_equal_cells_and_reconstructed_truth) ... ok
+test_corrupt_bank_assignment_is_rejected (test_m4_balanced_task.BalancedTaskTests.test_corrupt_bank_assignment_is_rejected) ... ok
+test_corrupt_gold_evidence_window_conflict_and_quota_are_rejected (test_m4_balanced_task.BalancedTaskTests.test_corrupt_gold_evidence_window_conflict_and_quota_are_rejected) ... ok
+test_generator_is_reproducible_without_answer_reader (test_m4_balanced_task.BalancedTaskTests.test_generator_is_reproducible_without_answer_reader) ... ok
+test_invalid_quota_and_changed_window_budget_are_rejected (test_m4_balanced_task.BalancedTaskTests.test_invalid_quota_and_changed_window_budget_are_rejected) ... ok
+test_production_quotas_and_time_blocks (test_m4_balanced_task.BalancedTaskTests.test_production_quotas_and_time_blocks) ... ok
+test_bootstrap_keeps_methods_paired_and_reselects_weakest_group (test_m4_grouped_metrics.GroupedMetricTests.test_bootstrap_keeps_methods_paired_and_reselects_weakest_group) ... ok
+test_harmonic_uses_zero_limit_and_does_not_reward_failure (test_m4_grouped_metrics.GroupedMetricTests.test_harmonic_uses_zero_limit_and_does_not_reward_failure) ... ok
+test_hierarchical_mean_weights_algorithm_seeds_and_dialogues (test_m4_grouped_metrics.GroupedMetricTests.test_hierarchical_mean_weights_algorithm_seeds_and_dialogues) ... ok
+test_missing_dialogue_group_fails_instead_of_silently_reweighting (test_m4_grouped_metrics.GroupedMetricTests.test_missing_dialogue_group_fails_instead_of_silently_reweighting) ... ok
+test_net_utility_retains_signed_cost_penalty_in_paired_bootstrap (test_m4_grouped_metrics.GroupedMetricTests.test_net_utility_retains_signed_cost_penalty_in_paired_bootstrap) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 4.694s
+
+OK

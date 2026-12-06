@@ -1,0 +1,39 @@
+{
+  "package_path": "D:\\WorkSpace\\StatProject\\outputs\\m4_balanced_groups_20261206\\inputs\\m5_review\\m5_e1_qwen_review_20261204",
+  "package_file_count": 154,
+  "package_unchanged": true,
+  "checks": [
+    {
+      "check": "integrity",
+      "command": [
+        "D:\\WorkSpace\\ARIN_7101_Final_Project\\.venv\\Scripts\\python.exe",
+        "D:\\WorkSpace\\StatProject\\outputs\\m4_balanced_groups_20261206\\inputs\\m5_review\\m5_e1_qwen_review_20261204\\verify_package.py"
+      ],
+      "exit_code": 0,
+      "log": "logs/integrity.log"
+    },
+    {
+      "check": "source_csv",
+      "command": [
+        "D:\\WorkSpace\\ARIN_7101_Final_Project\\.venv\\Scripts\\python.exe",
+        "D:\\WorkSpace\\StatProject\\outputs\\m4_balanced_groups_20261206\\inputs\\m5_review\\m5_e1_qwen_review_20261204\\review.py",
+        "--check"
+      ],
+      "exit_code": 0,
+      "log": "logs/source_csv.log"
+    },
+    {
+      "check": "regression_tests",
+      "command": [
+        "D:\\WorkSpace\\ARIN_7101_Final_Project\\.venv\\Scripts\\python.exe",
+        "D:\\WorkSpace\\StatProject\\outputs\\m4_balanced_groups_20261206\\inputs\\m5_review\\m5_e1_qwen_review_20261204\\review.py",
+        "--tests"
+      ],
+      "exit_code": 0,
+      "log": "logs/regression_tests.log"
+    }
+  ],
+  "new_api_calls": 0,
+  "qwen_rerun": false,
+  "human_acceptance": false
+}

@@ -1,0 +1,148 @@
+{
+  "date": "2026-12-06",
+  "status": "machine_numeric_review_passed",
+  "command": [
+    "D:\\WorkSpace\\ARIN_7101_Final_Project\\.venv\\Scripts\\python.exe",
+    "outputs/m5_package_review_20261206/review_numeric.py",
+    "--package",
+    "outputs/m4_balanced_groups_20261206/inputs/m5_review/m5_e1_qwen_review_20261204",
+    "--archive",
+    "D:/xwechat_files/wxid_g0dnynl5ewnk22_9806/msg/file/2026-12/M5_E1_Qwen_review_20261204.zip",
+    "--source-e1",
+    "outputs/m4_direct_formal/outputs/formal/m4_e1_formal_20261203_v1",
+    "--supplemental-run",
+    "outputs/m4_direct_formal/outputs/development/m4_e2_formal_source_20261203_v1",
+    "--output",
+    "outputs/m5_package_review_20261206"
+  ],
+  "scope": "Original M5 E1/Qwen package; separate from new balanced-window extension.",
+  "reviewer": "Codex-assisted M4 technical review; no member signature",
+  "new_api_calls": 0,
+  "new_policy_runs": 0,
+  "Qwen_rerun": false,
+  "human_acceptance": false,
+  "checks": [
+    {
+      "check": "archive_and_original_saved_sources",
+      "status": "PASS",
+      "zip_sha256": "af2540a08c05170072b5a5744b9bf6448966486e45abe6b7b96aac7f1bc04d01",
+      "source_sha256": {
+        "E1_replay": "8b8bbfa4ca759190fa0ec90ebeb77a4681408dde6f290b9dd82cdc42ef8724c1",
+        "E1_outcomes": "4eca8a40a4e6d5d6f0ec9fba9483b638150081c1a57a469d66225fa8749566be",
+        "E2_default_replay": "baa007ac19bd03e570fe28ba5bd5e5d9e84685f840e6547ff9e59b124a9bbbb7",
+        "E2_constant_replay": "0807fb4a427d5f6834c06c9cf59ff6cb82284a82e761828835fbf68e4033cb4d"
+      }
+    },
+    {
+      "check": "F1_primary_references_and_97_5_intervals",
+      "status": "PASS",
+      "rows": [
+        {
+          "study": "E1",
+          "scenario": "stable",
+          "reference": "recent_short",
+          "effect": 0.04493505859375002,
+          "low_97_5": 0.037485305447048624,
+          "high_97_5": 0.052663322618272584
+        },
+        {
+          "study": "E1",
+          "scenario": "abrupt",
+          "reference": "resolved_tfidf",
+          "effect": 0.05430832248263887,
+          "low_97_5": 0.04708809678819445,
+          "high_97_5": 0.06196723700629339
+        },
+        {
+          "study": "Qwen",
+          "scenario": "stable",
+          "reference": "RuleRouter",
+          "effect": -0.031471571179999984,
+          "low_97_5": -0.034660191512416644,
+          "high_97_5": -0.02825511609191665
+        },
+        {
+          "study": "Qwen",
+          "scenario": "abrupt",
+          "reference": "RuleRouter",
+          "effect": -0.025001247826666673,
+          "low_97_5": -0.03172014838662502,
+          "high_97_5": -0.01773933850179167
+        }
+      ],
+      "independent_unit": "dialogue",
+      "algorithm_seeds_averaged": true,
+      "E1_dialogue_means_rebuilt_from_raw_replay": true
+    },
+    {
+      "check": "F2_F3_means_decomposition_and_units",
+      "status": "PASS",
+      "method_rows": 28,
+      "decomposition_rows": 4,
+      "formula": "delta U = delta accuracy - 0.5 * delta input proxy / 512",
+      "maximum_mean_rounding_error": 2.842170943040401e-14,
+      "F3_intervals": "95%, distinct from F1 97.5%"
+    },
+    {
+      "check": "F4_E2_independent_95_interval_reconstruction",
+      "status": "PASS",
+      "all_effect_rows": 70,
+      "figure_rows": 10,
+      "maximum_absolute_error": 7.105427357601002e-15,
+      "direction": "full/default minus constant features",
+      "positive_cost_or_outdated_is_not_improvement": true
+    },
+    {
+      "check": "A1_A6_saved_E1_phase_and_pointwise_intervals",
+      "status": "PASS",
+      "E1_phase_rows_rebuilt": 60,
+      "cumulative_rows_rebuilt": 1800,
+      "phase_max_error": 1.4210854715202004e-14,
+      "cumulative_max_error": 1.4210854715202004e-14,
+      "Qwen_phase_intervals_absent": true,
+      "simultaneous_band": false,
+      "theoretical_regret": false
+    },
+    {
+      "check": "A2_A3_selection_denominators",
+      "status": "PASS",
+      "A2_rows_rebuilt_from_saved_E2_replay": 32,
+      "A2_maximum_error": 1.1102230246251565e-16,
+      "A2_weighting": "equal means of 30 dialogue-specific shares",
+      "A3_groups": 12,
+      "A3_selections_per_group": 9000,
+      "A3_formula": "30 dialogues * 150 questions * 2 algorithm seeds",
+      "A3_independent_dialogues_per_scenario": 30,
+      "A3_equal_dialogue_weighting_equivalent_because_each_dialogue_same_denominator": true,
+      "Qwen_raw_policy_choices_recomputed": false
+    },
+    {
+      "check": "A4_A5_answer_status_and_API_cost",
+      "status": "PASS",
+      "answer_categories_are_scoring_not_request_success": true,
+      "status_counts": {
+        "correct": 40072,
+        "other": 8787,
+        "outdated": 5125,
+        "unknown": 18016
+      },
+      "full_successful_requests": 72000,
+      "full_attempts": 72003,
+      "pilot_questions": 50,
+      "pilot_questions_per_scenario": 25,
+      "pilot_dialogues_per_scenario": 2,
+      "pilot_calls": 200,
+      "pilot_total_cny": 0.019905200000000005,
+      "full_confirmed_cny": 7.2795842,
+      "total_spend_upper_cny": 7.3187662,
+      "proxy_cost_is_not_provider_token_or_cny": true,
+      "provider_billing_independently_queried": false
+    }
+  ],
+  "limitations": [
+    "No manual member sign-off.",
+    "Qwen saved compact metrics checked without raw-response regrading or provider billing query.",
+    "E1 saved replay used to rebuild statistics; this does not independently re-audit every original answer.",
+    "Package interval checks extended here to independently reconstruct saved E2/E3 intervals."
+  ]
+}

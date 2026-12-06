@@ -1,0 +1,20 @@
+{
+  "sources": {
+    "original_E1": {
+      "verification_sha256": "a22ebc7e3ed5aad9dfded95236dde8ef0a32f42cf5b2c711e480995991c871a4",
+      "groups_sha256": "60315257ed2a84b59f614484e3dab24583bc594d5054d9da637e38c6bd93e07a"
+    },
+    "balanced": {
+      "verification_sha256": "98266ff2ae2e3ec46e332cadaa3cc729bd9f7e446b261ff95ea0e490402bedeb",
+      "groups_sha256": "bfd169bb5359a9512413fb02ccc2960d4ffd79952c89d85561c7c2cd5a38785c"
+    }
+  },
+  "files": {
+    "balanced_groups.png": "712b7301126a4d30784ca4461c9814bfeff68468d56e7faa60dae4ba8e3a2dd0",
+    "balanced_groups.svg": "8230d66de72bc817185ea89e4b4e39c5e84256f02f1c13c1527c78f4caccc11c",
+    "original_e1_groups.png": "c57fa7b9621efbcb0096f3b1d793609861b2b3bdb569025de1e559e01d829d5b",
+    "original_e1_groups.svg": "066457fceaf4f48c4e45bd0e76c6b2708c6ca48de72813a14fa0498d8cbaf0ed"
+  },
+  "code_sha256": "8ff023dc18f07bbe03fbf492a7b67c698dab338b7a61c08d25b9020f52d21375",
+  "scope": "New extension figures; independent of the older M5 package review."
+}

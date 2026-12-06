@@ -1,0 +1,42 @@
+{
+  "date": "2026-12-06",
+  "scope": "Original E1 grouped reanalysis and new balanced synthetic extension; M5 original package review is separate",
+  "archive": {
+    "name": "m4_balanced_groups_20261206_v1.zip",
+    "sha256": "b4e70b07e08e312ae8c94b3b95c530c2404dc13e6d00aa1171a9a1cadcce8489",
+    "bytes": 2783878,
+    "files": 48,
+    "download_url": "https://github.com/EzzyTheKiddo/ARIN_7101_Final_Project/releases/download/m4-balanced-groups-20261206/m4_balanced_groups_20261206_v1.zip",
+    "zip_crc": "passed",
+    "member_hashes": "all matched"
+  },
+  "files": {
+    "balanced/audit/verification.json": "98266ff2ae2e3ec46e332cadaa3cc729bd9f7e446b261ff95ea0e490402bedeb",
+    "balanced/tables/contrasts.csv": "411dd41f1cef7a193a39229d835e63f17de7f2f0305cc80f2eb052c0803636ac",
+    "balanced/tables/groups.csv": "bfd169bb5359a9512413fb02ccc2960d4ffd79952c89d85561c7c2cd5a38785c",
+    "balanced/tables/summary.csv": "a4b80ac73932212f69021a22e87ab9b6419212eefe2513d81d6126578604980f",
+    "balanced/tables/support.csv": "e3e9abc09954316e9b79600ed2f88fd86310621545e79ee7ffad2c844b0e3247",
+    "e1/audit/verification.json": "a22ebc7e3ed5aad9dfded95236dde8ef0a32f42cf5b2c711e480995991c871a4",
+    "e1/tables/contrasts.csv": "d24ca79f9cd4d8215e7b1439ed89f1d64ec04f47ab7f50106c9e0dcb20b1308e",
+    "e1/tables/groups.csv": "60315257ed2a84b59f614484e3dab24583bc594d5054d9da637e38c6bd93e07a",
+    "e1/tables/summary.csv": "4f88d87bf0f16a6e1b62ea111cc8a941d9c3b0b4c050f1acf8729541393c01f8",
+    "e1/tables/support.csv": "b68c6f264e679d7a4ba94315e43fee645c0301531ee90160c976cb3472c8fb4e",
+    "extension_tests.log": "4fe82d463094a92b95c91fd734d375b2863a1fd87158ef9e477b9d7a055bcaed",
+    "figures/balanced_groups.png": "712b7301126a4d30784ca4461c9814bfeff68468d56e7faa60dae4ba8e3a2dd0",
+    "figures/balanced_groups.svg": "8230d66de72bc817185ea89e4b4e39c5e84256f02f1c13c1527c78f4caccc11c",
+    "figures/figure_manifest.json": "fdf68ef9cdeb45c12d4969bfea0a492386e288ffebf433ee3096ae5ed42253ef",
+    "figures/original_e1_groups.png": "c57fa7b9621efbcb0096f3b1d793609861b2b3bdb569025de1e559e01d829d5b",
+    "figures/original_e1_groups.svg": "066457fceaf4f48c4e45bd0e76c6b2708c6ca48de72813a14fa0498d8cbaf0ed",
+    "independent_extension_review_v2.json": "d6c23c786009f3fa74e1210c0e9cfc60de7af9a52e6a7994132585e13284a518",
+    "README.md": "6568dd1bf5aab039d98a8853a1fd4c0832b210ab2fabe210266d59fdcb8d57c8",
+    "seed_audit.json": "ca426c0ccb8f0e95b0dea4c2930d2637ebcada3a65a8ae03d2f8d718aecea16c"
+  },
+  "main_metrics": [
+    "accuracy",
+    "net_utility",
+    "harmonic_accuracy",
+    "worst_group_accuracy"
+  ],
+  "new_api_calls": 0,
+  "status": "computed_and_technically_verified_member_acceptance_not_claimed"
+}

@@ -9,6 +9,10 @@ M5 已接入正式 E1 与千问精简结果，提供 4 组正文候选图和 6 �
 
 [M1–M5 交接验收指南](deliverables/M4_MEMBER_ACCEPTANCE_20261130.md) · [各成员交接包与完整原始归档](deliverables/m4_member_handoffs_20261130/README.md)
 
+2026-12-06，M4 新增 9,000 题的均衡离线 E1 扩充，并为原 E1 补上分组评价。四项主结果同时保留正确率、原成本效用、组间均衡得分和最弱组正确率。[实验结果与完整归档](deliverables/M4_GROUPED_EXPERIMENT_RESULTS_20261206.md) · [设计与指标](deliverables/M4_BALANCED_GROUPS_DESIGN_20261206.md)
+
+另一个独立任务已完成 M5 既有 E1/Qwen 图表包的技术、数值和 PNG 图文复核，24 项测试通过，留下两条非阻断文字建议；未调用模型 API。[M4 复核回执](deliverables/M4_M5_PACKAGE_REVIEW_20261206.md)
+
 ## 从哪里开始
 1. 读notebook共同范围与本人的M1–M5任务区间，在team_workspace/team_progress.csv认领。
 2. 在deliverables/Mx_notes.md写自己的理解、实现计划与测试设计，用自建微型案例开始编码。

@@ -22,3 +22,11 @@ reference/*.ipynb -text whitespace=cr-at-eol
 
 # Retain the exact bytes recorded in the Qwen evidence index.
 /deliverables/m4_qwen_experiment_20261204/** -text whitespace=cr-at-eol,-blank-at-eof
+
+# Preserve evidence bytes and recorded SHA-256 values for the independent 2026-12-06 deliveries.
+/deliverables/m4_grouped_results_20261206/** -text whitespace=cr-at-eol,-blank-at-eof
+/deliverables/m4_m5_package_review_20261206/** -text whitespace=cr-at-eol,-blank-at-eof
+# Matplotlib SVG path formatting is generated and bound by the figure manifest.
+/deliverables/m4_grouped_results_20261206/figures/*.svg -whitespace
+# Keep the independently executed verifier byte-identical to its recorded SHA.
+/scripts/verify_m4_balanced_extension.py whitespace=-blank-at-eof

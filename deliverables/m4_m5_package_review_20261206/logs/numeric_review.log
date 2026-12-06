@@ -1,0 +1,8 @@
+archive_and_original_saved_sources PASS
+F1_primary_references_and_97_5_intervals PASS
+F2_F3_means_decomposition_and_units PASS
+F4_E2_independent_95_interval_reconstruction PASS
+A1_A6_saved_E1_phase_and_pointwise_intervals PASS
+A2_A3_selection_denominators PASS
+A4_A5_answer_status_and_API_cost PASS
+ALL INDEPENDENT NUMERIC CHECKS PASSED

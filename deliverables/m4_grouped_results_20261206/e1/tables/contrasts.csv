@@ -1,0 +1,9 @@
+scenario,partition,primary,contrast,metric,dialogues,LaplaceCTS,RuleRouter,difference,low_95,high_95,interpretation
+abrupt,window3,True,LaplaceCTS_minus_RuleRouter,accuracy,30,0.855888888888889,0.8834444444444446,-0.027555555555555555,-0.03272222222222221,-0.02111111111111108,exploratory; no multiplicity adjustment
+abrupt,window3,True,LaplaceCTS_minus_RuleRouter,harmonic_accuracy,30,0.7906856613196451,0.8222927892934235,-0.031607127973778404,-0.039761775820296996,-0.02176124305511777,exploratory; no multiplicity adjustment
+abrupt,window3,True,LaplaceCTS_minus_RuleRouter,worst_group_accuracy,30,0.6859819710091574,0.7196548944030763,-0.03367292339391892,-0.049466248722906614,-0.017504316118034154,exploratory; no multiplicity adjustment
+abrupt,window3,True,LaplaceCTS_minus_RuleRouter,net_utility,30,0.7063123372395832,0.7349527994791667,-0.028640462239583497,-0.034037645128038106,-0.021970076497395827,exploratory; no multiplicity adjustment
+stable,window3,True,LaplaceCTS_minus_RuleRouter,accuracy,30,0.9550000000000003,0.984777777777778,-0.02977777777777768,-0.031500000000000083,-0.02822222222222215,exploratory; no multiplicity adjustment
+stable,window3,True,LaplaceCTS_minus_RuleRouter,harmonic_accuracy,30,0.7448534929863329,0.8906763756123917,-0.1458228826260588,-0.16395152909275765,-0.12919702257764065,exploratory; no multiplicity adjustment
+stable,window3,True,LaplaceCTS_minus_RuleRouter,worst_group_accuracy,30,0.64490905517462,0.8377623166593756,-0.19285326148475557,-0.2276720609181991,-0.14585157298681634,exploratory; no multiplicity adjustment
+stable,window3,True,LaplaceCTS_minus_RuleRouter,net_utility,30,0.8575643988715278,0.8899658203125002,-0.032401421440972356,-0.03415834960937511,-0.030785201009114634,exploratory; no multiplicity adjustment

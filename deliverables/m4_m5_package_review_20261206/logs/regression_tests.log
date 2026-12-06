@@ -1,0 +1,30 @@
+test_changed_figure_table_is_rejected_before_writing (test_m5_results.CompactResultsTests.test_changed_figure_table_is_rejected_before_writing) ... ok
+test_constant_feature_counts_are_not_booleans (test_m5_results.CompactResultsTests.test_constant_feature_counts_are_not_booleans) ... ok
+test_e1_bootstrap_resamples_dialogues (test_m5_results.CompactResultsTests.test_e1_bootstrap_resamples_dialogues) ... ok
+test_e2_paired_values_checked_not_just_means (test_m5_results.CompactResultsTests.test_e2_paired_values_checked_not_just_means) ... ok
+test_index_is_pinned (test_m5_results.CompactResultsTests.test_index_is_pinned) ... ok
+test_invalid_render_identifier_is_rejected (test_m5_results.CompactResultsTests.test_invalid_render_identifier_is_rejected) ... ok
+test_missing_answer_status_arm_is_rejected (test_m5_results.CompactResultsTests.test_missing_answer_status_arm_is_rejected) ... ok
+test_missing_whole_routing_group_is_not_zero_filled (test_m5_results.CompactResultsTests.test_missing_whole_routing_group_is_not_zero_filled) ... ok
+test_modified_source_without_rehash_is_rejected (test_m5_results.CompactResultsTests.test_modified_source_without_rehash_is_rejected) ... ok
+test_path_escape_is_rejected (test_m5_results.CompactResultsTests.test_path_escape_is_rejected) ... ok
+test_process_endpoint_is_checked (test_m5_results.CompactResultsTests.test_process_endpoint_is_checked) ... ok
+test_rehashed_e1_family_interval_is_rejected (test_m5_results.CompactResultsTests.test_rehashed_e1_family_interval_is_rejected) ... ok
+test_rehashed_method_mean_is_rejected (test_m5_results.CompactResultsTests.test_rehashed_method_mean_is_rejected) ... ok
+test_rehashed_missing_dialogue_is_rejected (test_m5_results.CompactResultsTests.test_rehashed_missing_dialogue_is_rejected) ... ok
+test_rehashed_missing_method_is_rejected (test_m5_results.CompactResultsTests.test_rehashed_missing_method_is_rejected) ... ok
+test_rehashed_qwen_family_interval_is_rejected (test_m5_results.CompactResultsTests.test_rehashed_qwen_family_interval_is_rejected) ... ok
+test_rehashed_utility_formula_error_is_rejected (test_m5_results.CompactResultsTests.test_rehashed_utility_formula_error_is_rejected) ... ok
+test_seed_overlap_is_rejected (test_m5_results.CompactResultsTests.test_seed_overlap_is_rejected) ... ok
+test_sources_and_primary_results (test_m5_results.CompactResultsTests.test_sources_and_primary_results) ... ok
+test_sparse_zero_arms_are_restored (test_m5_results.CompactResultsTests.test_sparse_zero_arms_are_restored) ... ok
+test_unified_interface_and_export_evidence (test_m5_results.CompactResultsTests.test_unified_interface_and_export_evidence) ... ok
+test_units_and_no_invented_qwen_phase_intervals (test_m5_results.CompactResultsTests.test_units_and_no_invented_qwen_phase_intervals) ... ok
+test_wrong_e2_direction_is_rejected (test_m5_results.CompactResultsTests.test_wrong_e2_direction_is_rejected) ... ok
+test_wrong_primary_reference_is_rejected (test_m5_results.CompactResultsTests.test_wrong_primary_reference_is_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 24 tests in 23.811s
+
+OK
+PACKAGE PASS: 153 file hashes; original figure evidence retained.

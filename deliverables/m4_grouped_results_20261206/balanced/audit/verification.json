@@ -1,0 +1,54 @@
+{
+  "analysis": "m4-grouped-accuracy-v1",
+  "run_type": "balanced",
+  "primary_partition": "window_cue6",
+  "sources": {
+    "receipt": "D:\\WorkSpace\\StatProject\\outputs\\m4_balanced_groups_20261206\\results\\m4_balanced_windows_20261206_v1\\audit\\verification.json",
+    "receipt_sha256": "ff025030c88389875af793831d8fcc86e0e6e9dfb1bd297534da4ebf87f11836",
+    "files": {
+      "tables/outcomes.csv.gz": "9381b658392ad525067b3a5d54bbbf6deb0ce6896106a50a5e4669c816c18e06",
+      "tables/replay.csv.gz": "155c7b0ab06573b23548fe6c074d27a930e488ebccee00b5ccd6719819037e3a",
+      "data/dialogues.jsonl.gz": "7ad7979c49ba912d9343a3c09cf7e72f47295f018eee3986835508ab0e0fec55"
+    },
+    "run_id": "m4_balanced_windows_20261206_v1"
+  },
+  "source_code_sha256": "69f41414e836cffde1b0ca6c6941502712da83ebadfa89fcf9040c66a40f8b6b",
+  "questions": 9000,
+  "outcomes": 36000,
+  "replay_rows": 36000,
+  "algorithm_seeds": [
+    17,
+    37
+  ],
+  "new_api_calls": 0,
+  "dialogues_by_scenario": {
+    "balanced_windows": 30
+  },
+  "bootstrap": {
+    "unit": "paired full dialogue",
+    "resamples": 10000,
+    "seed": 20261210,
+    "quantiles": [
+      0.025,
+      0.975
+    ],
+    "family_adjusted": false
+  },
+  "definitions": {
+    "accuracy": "Question mean within algorithm seed; mean seeds; equal mean dialogues.",
+    "harmonic_accuracy": "Harmonic mean of dialogue-averaged group accuracies; any zero gives zero.",
+    "worst_group_accuracy": "Minimum dialogue-averaged group accuracy; reselect group in each bootstrap draw.",
+    "window_group": "Shared recent_short and recent_long evidence coverage, independent of chosen policy and y.",
+    "net_utility": "Archived cost-sensitive net utility, retained as a main measure; not the harmonic score."
+  },
+  "interpretation": "Exploratory supplementary analysis; no significance or confirmatory claim.",
+  "zero_group_caution": "Empirical zero and a degenerate bootstrap interval do not establish population accuracy is zero.",
+  "original_summary_max_abs_errors": null,
+  "files": {
+    "tables/summary.csv": "a4b80ac73932212f69021a22e87ab9b6419212eefe2513d81d6126578604980f",
+    "tables/groups.csv": "bfd169bb5359a9512413fb02ccc2960d4ffd79952c89d85561c7c2cd5a38785c",
+    "tables/contrasts.csv": "411dd41f1cef7a193a39229d835e63f17de7f2f0305cc80f2eb052c0803636ac",
+    "tables/support.csv": "e3e9abc09954316e9b79600ed2f88fd86310621545e79ee7ffad2c844b0e3247",
+    "tables/question_groups.csv.gz": "c727ddd4b0b435f2c8ed0621b45f8d0c12f39d6cc0dd2ff49f23662e5bb1240d"
+  }
+}
