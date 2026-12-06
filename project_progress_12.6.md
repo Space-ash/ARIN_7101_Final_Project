@@ -1,6 +1,21 @@
 # 项目进度报告｜2026 年 12 月 6 日
 
-**M2 已完成正式 E1 与千问的四臂结果接收和评分复核，M5 已交付 10 组候选图。** M2 从两份原始 ZIP 核对了四臂表、冻结配置及所选臂回连，并从千问原始响应复算全部 72,000 条评分。M5 回答分类图的分母核对通过，费用图待补充估算标注。正式 E1 仍登记为 `computed_pending_review`，下一步由 M3、M4 和 M5 按下表完成验收与展示。[M2 回执](deliverables/M2_RESULTS_REVIEW_20261206.md) · [实验 PR #18](https://github.com/Space-ash/ARIN_7101_Final_Project/pull/18) · [制图 PR #19](https://github.com/Space-ash/ARIN_7101_Final_Project/pull/19) · [正式运行登记](team_workspace/formal_runs.json)
+**M4 已登记 M2 的复核版本，并完成原 E1 分组复算、均衡离线扩充和旧 M5 图表包复核。** 正式 E1 的登记仍为 `computed_pending_review`。收尾工作集中在 M3 的独立统计回执、M5 的三包签收与限定范围的逐题复核，以及最终展示。[版本登记](team_workspace/m4_acceptance_20261206.md) · [正式运行登记](team_workspace/formal_runs.json)
+
+## 均衡实验改变了哪项结论
+
+原 E1 的题面线索与短窗能否覆盖证据完全对应。按短窗、仅长窗、两窗外拆分，RuleRouter 在原有三个窗口组都保持正确率优势。新离线任务让窗口和问法交叉出现，30 条新对话共 9,000 题，六组各 1,500 题。两套任务的分组定义和样本分布均有变化。[实验设计](deliverables/M4_BALANCED_GROUPS_DESIGN_20261206.md) · [结果报告](deliverables/M4_GROUPED_EXPERIMENT_RESULTS_20261206.md)
+
+| 均衡任务上的方法 | 总体正确率 | 计入输入成本的平均效用 | 六组正确率调和平均 | 最弱组正确率 |
+| --- | ---: | ---: | ---: | ---: |
+| LaplaceCTS | 53.34% | 0.32137 | 51.80% | 41.13% |
+| RuleRouter | 46.21% | 0.31099 | 0.00% | 0.00% |
+
+RuleRouter 在两个短窗覆盖不到的代词组上均未答对。LaplaceCTS 在这六组中的三组取得较高正确率，总体高 7.13 个百分点，探索性 95% 配对区间为 [6.57, 7.68] 个百分点。额外的输入成本将平均效用优势缩小至 0.01038。用同批四臂表作事后描述性比较，始终选 `resolved_tfidf` 的正确率为 59.21%、效用为 0.36557，均高于 LaplaceCTS。现有证据支持其在该合成任务上优于 RuleRouter，自适应学习相对固定检索的独立收益仍待验证。此次扩充使用冻结的离线回答器，新增模型调用为零。[逐组结果及区间](deliverables/m4_grouped_results_20261206/README.md) · [固定臂比较](https://github.com/Space-ash/ARIN_7101_Final_Project/pull/22)
+
+## M4 对既有 M5 图表的复核
+
+M4 对照旧图包的 10 张 PNG 和源表，独立重建 70 行 E2 区间、60 行阶段区间、1,800 个累计点和 32 个选臂比例，未发现阻断问题。定稿时，F1 应说明两个实验各自对两个场景校正；A1/A6 单独展示时应写出两个场景对应的固定臂；A5 还需落实 M2 提出的费用估算标注。[M4 图表回执](deliverables/M4_M5_PACKAGE_REVIEW_20261206.md) · [M2 图注回执](deliverables/M2_RESULTS_REVIEW_20261206.md)
 
 ## 12 月 6 日 M2 复核
 
@@ -31,11 +46,18 @@ E2 特征消融、E3 阶段与题型分析、A1–A7 统计补充复用了正式
 
 | 成员 | 已完成及依据 | 下一项可交付工作 |
 | --- | --- | --- |
-| **M1 · 对话与真值** | 已归档 6 条开发对话、1,800 题真值与分布，完成与 M2 的十题联审。正式 E1 与千问实验分别使用两批新对话。[M1 原包](deliverables/m1_development_20261109) · [技术接收记录](deliverables/M4_M1_acceptance_20261130.json) | 与 M2/M4 对齐接收的生成器与数据版本，记录验收回执。给 M5 确认一个可用于背景页的近期题或历史题，附公开前缀、真值及证据位置。 |
-| **M2 · 四臂策略与评价** | 开发十题联审已完成。两份正式及补充原包的配置、四臂网格与回放已核对，千问 72,000 条响应评分、A4 分母和 A5 费用已对账。[M2 回执](deliverables/M2_RESULTS_REVIEW_20261206.md) | 跟进 M3/M4 的版本确认和 M5 的图注反馈。 |
+| **M1 · 对话与真值** | 已归档 6 条开发对话、1,800 题真值与分布，完成与 M2 的十题联审。本轮均衡样本的真值和窗口标签另由 M4 技术核验。正式 E1 与千问实验分别使用两批新对话。[M1 原包](deliverables/m1_development_20261109) · [技术接收记录](deliverables/M4_M1_acceptance_20261130.json) | 与 M2/M4 对齐接收的生成器与数据版本，记录验收回执。给 M5 确认一个可用于背景页的近期题或历史题，附公开前缀、真值及证据位置。 |
+| **M2 · 四臂策略与评价** | 开发十题联审已完成。两份正式及补充原包的配置、四臂网格与回放已核对，千问 72,000 条响应评分、A4 分母和 A5 费用已对账。[M2 回执](deliverables/M2_RESULTS_REVIEW_20261206.md) | M4 已登记两套版本。跟进 M3 的版本确认及 M5 对 A4 分母、A5 费用估算和账本上界的定稿。 |
 | **M3 · 回放与统计** | 已独立确认历史 demo 的 50,400 行回放与 84 行对话指标。正式 E1 已发布 420 行对话指标及主效应，M2 已核对原包四臂与所选臂回连。[历史复核](deliverables/m4_formal_preparation_20261126/statistics_review.json) · [正式对话指标](deliverables/m4_experiment_results_20261203/e1/episode_metrics.csv) | 对照 M2 回执确认 E1 四臂表和配置版本。独立从原始回放重建 420 行对话指标及两个 97.5% 校正区间，向 M4 回执。与 M5 核对 F1 的参照与区间、A1 千问阶段仅有描述性均值的标注。 |
-| **M4 · 正式运行与交接** | E1 已冻结、运行并归档。E2/E3、A1–A7 和千问补充已交付，完整 E1 和千问 ZIP 可从发布页下载。[运行流程](docs/M4_FORMAL_WORKFLOW.md) · [完整归档发布页](https://github.com/EzzyTheKiddo/ARIN_7101_Final_Project/releases/tag/m4-m5-experiment-archives-20261204) | 登记 M2 回执中的原包、四臂表及配置版本，与 M3 核对统计结果和阶段解释，收齐 M3/M5 回执后按流程更新验收状态。 |
-| **M5 · 可视化与汇报** | E1 与千问已有 4 组正文候选和 6 组附录图。M2 已核对 A4 每场景每臂 9,000 个响应、F2 的输入长度代理及 A5 的费用数据。[图表交接](deliverables/M5_RESULTS_HANDOFF_20261204.md) · [M2 图注回执](deliverables/M2_RESULTS_REVIEW_20261206.md) | 在 A5 纵轴和图注明确费用是估算，并说明计入预留后的账本上界。确认 A4 的分母和图注，与 M3/M4 确认统计口径，然后定稿选图、slides、视频及个人贡献。 |
+| **M4 · 正式运行与交接** | E1 已冻结、运行并归档。E2/E3、A1–A7 和千问补充已交付，M2 的归档与冻结版本已登记；新增均衡实验及旧图包的独立复核均已交付。[运行流程](docs/M4_FORMAL_WORKFLOW.md) · [完整归档发布页](https://github.com/EzzyTheKiddo/ARIN_7101_Final_Project/releases/tag/m4-m5-experiment-archives-20261204) | 跟进 M3 正式统计回执及 M5 三包签收、E1 和补充分析复核。将实际覆盖的归档、范围、差异与结论写入验收记录。 |
+| **M5 · 可视化与汇报** | E1 与千问已有 4 组正文候选和 6 组附录图。M2 已核对 A4 每场景每臂 9,000 个响应、F2 的输入长度代理及 A5 的费用数据。[图表交接](deliverables/M5_RESULTS_HANDOFF_20261204.md) · [M2 图注回执](deliverables/M2_RESULTS_REVIEW_20261206.md) | 签收三包并核对哈希。逐题复核正式 E1、E2/E3 与统计补充；千问本轮只核哈希。落实 F1、A1/A6、A5 图注反馈，确认 A4 分母，完成幻灯片、视频及贡献说明。[M4 最新交接范围](https://github.com/Space-ash/ARIN_7101_Final_Project/pull/19#issuecomment-7443433395) |
+
+## 12 月 6 日合并复核
+
+- 对照本地 E1、千问原包检查 M2 登记的 ZIP、清单、四臂表和冻结版本，分别校验清单内 27、32 个文件。M5 图表包的 153 项文件哈希与清单一致。[版本和回执](team_workspace/m4_acceptance_20261206.md)
+- 按正式 E1 原包重算分组汇总、逐组表、对照和样本支持表，均与交付表一致。对新均衡归档独立重建 9,000 题的真值和窗口，按对话配对重采样 10,000 次，四项指标及区间与发布值最大绝对差为 1.11 × 10⁻¹⁶。[扩充归档与复现入口](deliverables/m4_grouped_results_20261206/README.md)
+
+本次合并版本运行 232 项回归测试，结果为 `OK (skipped=1)`。跳过项依赖指定的历史 demo 原包。工作本的 49 个单元通过结构检查。
 
 ## 实验结果审查记录（PR #18）
 

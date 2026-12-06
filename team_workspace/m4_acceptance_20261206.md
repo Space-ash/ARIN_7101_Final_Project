@@ -22,8 +22,8 @@ M4 在同步后的主线环境中用只读 `verify` 复核正式 E1，27 项文�
 | 负责人 | 待复核内容 | 回复位置 |
 | --- | --- | --- |
 | M3 | 从正式 E1 原始 `tables/replay.csv` 的 252,000 行独立重建 420 行对话指标。先按算法种子汇总 300 题，再在对话内平均种子 17、37。每场景 30 条对话，stable 比较 LaplaceCTS 与 `recent_short`，abrupt 比较 LaplaceCTS 与 `resolved_tfidf`。回执列两项效用差和 97.5% 校正区间。 | [正式实验 PR #18](https://github.com/Space-ash/ARIN_7101_Final_Project/pull/18) |
-| M5 | 签收并校验正式 E1、E2/E3 与统计补充、千问三包。从 E1 题目真值与四臂评价逐行回连所选臂，核对补充分析对 E1 的来源绑定，从千问原始请求与响应逐条复算评分并核对回放和费用。同步确认 F1、A1 的图注及 A5 费用估算标注。 | [制图 PR #19 的原包交接](https://github.com/Space-ash/ARIN_7101_Final_Project/pull/19#issuecomment-7421393710) |
+| M5 | 签收并校验正式 E1、E2/E3 与统计补充、千问三包。从 E1 题目真值与四臂评价逐行回连所选臂，核对补充分析对 E1 的来源绑定，千问本轮完成签收与哈希核对。同步确认 F1、A1 的图注及 A5 费用估算标注。 | [制图 PR #19 的原包交接](https://github.com/Space-ash/ARIN_7101_Final_Project/pull/19#issuecomment-7443433395) |
 
 M3 复现发布区间时使用 2,000 次对话配对 bootstrap，随机数生成器为 `np.random.default_rng(2026)`。按 stable CTS、stable TS、abrupt CTS、abrupt TS 的顺序重采样，主比较取 1.25% 和 98.75% 分位数。独立复算结果可再与项目的只读 `verify` 命令交叉核对。[E1 主效应](../deliverables/m4_experiment_results_20261203/e1/primary_effects.csv) · [复算命令](../docs/M4_FORMAL_WORKFLOW.md)
 
-E2/E3 与统计补充原包 `M4_Experiments_Completion_20261203.zip` 的 SHA-256 为 `8fb649631e9114f3b34e8016001fa855090e25bfdb8ca06b9f0dd8dcb3d37790`，当前列入 M5 的逐题复核范围。千问可在解压副本上运行 `python scripts/analyze_m4_qwen.py --run <千问解压目录>/full --workers 1` 离线复算。[归档索引](../deliverables/m4_experiment_results_20261203/result_index.json) · [千问离线复算](../deliverables/m4_qwen_experiment_20261204/README.md#归档与复算)
+E2/E3 与统计补充原包 `M4_Experiments_Completion_20261203.zip` 的 SHA-256 为 `8fb649631e9114f3b34e8016001fa855090e25bfdb8ca06b9f0dd8dcb3d37790`，当前列入 M5 的逐题复核范围。如以后另需复算千问，可在解压副本上运行 `python scripts/analyze_m4_qwen.py --run <千问解压目录>/full --workers 1` 离线复算。[归档索引](../deliverables/m4_experiment_results_20261203/result_index.json) · [千问离线复算](../deliverables/m4_qwen_experiment_20261204/README.md#归档与复算)
