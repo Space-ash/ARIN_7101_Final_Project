@@ -1,0 +1,205 @@
+{
+  "schema": "m5-archive-review-result-v1",
+  "created_utc": "2026-12-06T06:03:16.325468+00:00",
+  "status": "technical_review_passed_human_confirmation_pending",
+  "owner": "Fang Ruiyu",
+  "performed_by": "Codex-assisted executable checks",
+  "human_acceptance": false,
+  "config_sha256": "c314e8fe34433470171365659ed2ea46cdab5dcf1877aa119eec9571a1273f1c",
+  "verifier_sha256": "7a042e4ccd76db1a74f243552145f5842602287509584ef695a780b92c5ad450",
+  "original_e1_manifest_sha256": "f8334a0b11118cf6a693a0f5227413779ae0d5f9dd594b11887178b03fc6ac1d",
+  "source_indexes": {
+    "E1": "7dcc8c0320fb7d23a9d2e83dede7ff037bf81dfc94b47963d7eed33fff3a2e59",
+    "Qwen": "71d2428f4f929c609b8cf49c2e4b949e512752e340858b4c19c64dfbf2206e1c"
+  },
+  "archives": {
+    "e1": {
+      "name": "m4_e1_formal_20261203_v1.zip",
+      "sha256": "dc181664ac9016d0bba5086d4d8e849b5b2a6e1291b1f6528abc0b91738cf0d5",
+      "bytes": 3483373,
+      "zip_files": 29,
+      "crc": "passed",
+      "manifest": "m4_e1_formal_20261203_v1/manifest.json",
+      "manifest_sha256": "f8334a0b11118cf6a693a0f5227413779ae0d5f9dd594b11887178b03fc6ac1d",
+      "manifest_bound_files": 27,
+      "download_url": "https://github.com/EzzyTheKiddo/ARIN_7101_Final_Project/releases/download/m4-m5-experiment-archives-20261204/m4_e1_formal_20261203_v1.zip"
+    },
+    "supplement": {
+      "name": "M4_Experiments_Completion_20261203.zip",
+      "sha256": "8fb649631e9114f3b34e8016001fa855090e25bfdb8ca06b9f0dd8dcb3d37790",
+      "bytes": 28281468,
+      "zip_files": 158,
+      "crc": "passed",
+      "manifest": "package_manifest.json",
+      "manifest_sha256": "989b442992321a32812cf1ed3d7c74c8fa7d56bb98e05a8366d3ebd4acd31761",
+      "manifest_bound_files": 156,
+      "download_url": "https://github.com/EzzyTheKiddo/ARIN_7101_Final_Project/releases/download/m4-m5-experiment-archives-20261204/M4_Experiments_Completion_20261203.zip"
+    },
+    "qwen": {
+      "name": "m4_qwen_experiment_20261204.zip",
+      "sha256": "58b737f3a9b5973dd1dfced6a9b6725a85b5de46276702ee50c699bdd9fd0302",
+      "bytes": 19300684,
+      "zip_files": 33,
+      "crc": "passed",
+      "manifest": "manifest.json",
+      "manifest_sha256": "5e239af99c5f7d1cce07522a1ae1d599166d8fcc0bf7429b694ba712d6931c39",
+      "manifest_bound_files": 32,
+      "download_url": "https://github.com/EzzyTheKiddo/ARIN_7101_Final_Project/releases/download/m4-m5-experiment-archives-20261204/m4_qwen_experiment_20261204.zip"
+    }
+  },
+  "checks": {
+    "supplement_binding": [
+      {
+        "run": "m4_e2_formal_source_20261203_v1",
+        "manifest_sha256": "8b0960d6b480daa358dc8adff9e382987b52de4a34554a270753250c84369fe6",
+        "checked_files": 28
+      },
+      {
+        "run": "m4_e3_formal_source_20261203_v1",
+        "manifest_sha256": "0a5d9a52f721b84adf12021ab42368185762c4c773260ffa8796116e8d5e9c77",
+        "checked_files": 40
+      },
+      {
+        "run": "m4_a_formal_source_20261203_v1",
+        "manifest_sha256": "bb4450692bc7186c2587c83b7554ff2c63da5ac35c111be3405169712134bb99",
+        "checked_files": 29
+      },
+      {
+        "run": "m4_a5_sd005_formal_source_20261203_v1",
+        "manifest_sha256": "c98bc91e4cb8af6cddf7e1b16fbdecd64671ef3c940f285f9e6ea3621a2296d4",
+        "checked_files": 21
+      },
+      {
+        "run": "m4_a5_sd020_formal_source_20261203_v1",
+        "manifest_sha256": "5432d775a439f952b324481782456cc775e2cda5443a6e4eeed85b0b92da4860",
+        "checked_files": 21
+      }
+    ],
+    "compact_raw_binding": {
+      "matched": 52,
+      "files": [
+        "a/analysis_plan.normalized.json",
+        "a/archive_manifest.normalized.json",
+        "a/friedman.csv",
+        "a/method_ranks.csv",
+        "a/oracle_episode_metrics.csv",
+        "a/posthoc_holm.csv",
+        "a/rope_sd005/analysis_plan.normalized.json",
+        "a/rope_sd005/archive_manifest.normalized.json",
+        "a/rope_sd005/statistical_rope.csv",
+        "a/rope_sd020/analysis_plan.normalized.json",
+        "a/rope_sd020/archive_manifest.normalized.json",
+        "a/rope_sd020/statistical_rope.csv",
+        "a/statistical_bootstrap.csv",
+        "a/statistical_rope.csv",
+        "a/statistical_sign.csv",
+        "a/statistical_sign_flip.csv",
+        "a/statistical_t.csv",
+        "a/statistical_wilcoxon.csv",
+        "e1/archive_manifest.normalized.json",
+        "e1/direct_comparisons.csv",
+        "e1/effect_decomposition.csv",
+        "e1/environment.json",
+        "e1/episode_metrics.csv",
+        "e1/method_summary.csv",
+        "e1/paired_dialogue_differences.csv",
+        "e1/primary_effects.csv",
+        "e1/secondary_effects.csv",
+        "e1/technical_validation.json",
+        "e2/analysis_plan.normalized.json",
+        "e2/archive_manifest.normalized.json",
+        "e2/constant_feature_checks.csv",
+        "e2/constant_features_arm_choice_by_phase_query_summary.csv",
+        "e2/constant_features_arm_choice_by_query_summary.csv",
+        "e2/default_arm_choice_by_phase_query_summary.csv",
+        "e2/default_arm_choice_by_query_summary.csv",
+        "e2/episode_metrics.csv",
+        "e2/variant_dialogue_differences.csv",
+        "e2/variant_effects.csv",
+        "e3/analysis_plan.normalized.json",
+        "e3/archive_manifest.normalized.json",
+        "e3/arm_choice_by_phase_query_summary.csv",
+        "e3/arm_choice_by_query_summary.csv",
+        "e3/cumulative_effects.csv",
+        "e3/phase_effects.csv",
+        "e3/phase_query_effects.csv",
+        "e3/phase_query_summary.csv",
+        "e3/phase_summary.csv",
+        "e3/post_pre_dialogue_differences.csv",
+        "e3/post_pre_effects.csv",
+        "e3/query_effects.csv",
+        "e3/query_summary.csv",
+        "e3/window_effects.csv"
+      ],
+      "index_only_files": [
+        "verification/e2_runtime_reconciliation_20261203/current_runtime.json",
+        "verification/e2_runtime_reconciliation_20261203/current_sampler.json",
+        "verification/e2_runtime_reconciliation_20261203/historical_runtime.json",
+        "verification/e2_runtime_reconciliation_20261203/historical_sampler.json",
+        "verification/e2_runtime_reconciliation_20261203/verify_e2.py",
+        "verification/m4_e1_formal_20261203_v1_verification.json",
+        "verification/m4_e2_formal_source_verification_20261203.json",
+        "verification/m4_e3_a_independent_verification_20261203.json",
+        "verification/m4_historical_development_verification_20261203.json"
+      ]
+    },
+    "e1": {
+      "dialogues": 60,
+      "questions": 18000,
+      "four_arm_rows": 72000,
+      "replay_rows": 252000,
+      "dialogue_metric_rows": 420,
+      "truth": "all visible-prefix gold/evidence/old-values matched",
+      "selected_arm_max_abs_error": {
+        "y": 0.0,
+        "cost": 0.0,
+        "utility": 0.0,
+        "coverage": 0.0,
+        "outdated": 0.0
+      },
+      "outcome_scoring": "archived four-arm scores joined; strategy outputs not regenerated"
+    },
+    "e2": {
+      "cts_replay_rows": {
+        "default": 36000,
+        "constant_features": 36000
+      },
+      "unchanged_methods": "six non-CTS methods reuse E1 replay by the published replay-only design",
+      "dialogue_metric_rows": 840,
+      "query_share_rows": 224,
+      "paired_difference_rows": 2100,
+      "source_outcomes_sha256": "4eca8a40a4e6d5d6f0ec9fba9483b638150081c1a57a469d66225fa8749566be"
+    },
+    "e3": {
+      "phase_dialogue_rows": 840,
+      "cumulative_mean_rows": 1800,
+      "intervals": "published intervals retained; this review rebuilds means, not E3 bootstrap intervals"
+    },
+    "qwen": {
+      "manifest_files": 32,
+      "frozen_e1_binding": "matched",
+      "response_rescoring": false,
+      "raw_replay_recomputed": false,
+      "new_api_calls": 0
+    }
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "pandas": "2.3.3"
+  },
+  "limitations": [
+    "No archived code executed; no new experiments or API calls.",
+    "Archived four-arm scores were linked, not regenerated from context-building algorithms.",
+    "M3 formal statistical signoff and human/member acceptance are not supplied by this check.",
+    "New balanced-task extension and historical development ZIP acceptance are outside this review."
+  ],
+  "output_sha256": {
+    "e1_question_truth.csv": "adb4bbcb80d3ab1ba8d3ed1fd7c93a659a73d8ad041ae408d57997ffc6e757d2",
+    "e1_dialogue_metrics.csv": "c28df1778d720a3f3def54020cba56d17c4153b5394dcdff41511469bc3833c1",
+    "e2_dialogue_metrics.csv": "04c212af6a8554b21f303fa1efee7085d3fb9b3d99fdffba117f144cebe0d4da",
+    "e2_query_shares.csv": "ce5383e321ccc52c5c801f9c7a1f2ecebca5cbdb36bd449b5f9e5e2ffc8b80f4",
+    "e3_phase_metrics.csv": "006d96ea6a1dabcc0adde099b2cb8133e0cbd28084f7dc4d2375d3d67a11eeeb",
+    "e3_cumulative_means.csv": "a946ed6aa62853aae318c4d6a6dcc4702ea53235d6d3ac9956595cf98a24247b"
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "status": "passed",
+  "figure_render_id": "m5_closeout_20261206",
+  "figure_manifest_sha256": "79ff71cc6912719e633a6e06ed6466de793edde7b4eba8905c0ca2c64c245332",
+  "bound_output_files": 135,
+  "figures_png": 10,
+  "figures_svg": 10,
+  "figure_csv_unchanged": 10,
+  "support_csv_unchanged": 8,
+  "source_files_verified": 78,
+  "unchanged_png": [
+    "A2_E2_query_selection",
+    "A3_Qwen_routing",
+    "A4_Qwen_answer_status",
+    "F2_accuracy_cost",
+    "F3_decomposition",
+    "F4_E2_ablation"
+  ],
+  "changed_png": [
+    "A1_phase_effects",
+    "A5_Qwen_API_cost",
+    "A6_E1_cumulative",
+    "F1_primary_effects"
+  ],
+  "html_local_links_verified": 33,
+  "protected_upstream_diff": "empty",
+  "png_visual_review": [
+    "F1_primary_effects",
+    "A1_phase_effects",
+    "A4_Qwen_answer_status",
+    "A5_Qwen_API_cost",
+    "A6_E1_cumulative"
+  ],
+  "png_visual_result": "reviewed at full size; no clipped labels or overlaps observed",
+  "svg_scope": "XML/text content checked; SVG not separately rasterized",
+  "historical_tests": 99,
+  "new_archive_tests": 13,
+  "total_m5_tests": 112,
+  "notebook_cells": 49,
+  "notebook_unimplemented_m5": 0,
+  "notes": "Plots retain the original published numbers. Human confirmation and slides/video remain separate."
+}

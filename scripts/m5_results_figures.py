@@ -31,7 +31,7 @@ FIGURES = {
         filter='E1: CTS versus preselected fixed arm; Qwen: primary=true (CTS versus RuleRouter, utility)',
         axes='x: paired utility difference; y: scenario and explicit reference',
         interval='97.5% percentile interval per contrast; two-scenario family separately within each study',
-        caption='每组每场景 30 条独立对话，每条 300 题；算法种子在对话内平均。两组使用不同对话种子和不同主参照，不能将四行合并为同一检验族。区间来自发布表，并已从对话表独立复算。'),
+        caption='每组每场景 30 条独立对话，每条 300 题；算法种子在对话内平均。两组使用不同对话种子和主参照。现有 97.5% 区间按两个实验分别校正，各覆盖两个场景；不提供四项联合比较的 95% 家族覆盖保证。区间来自发布表，并已从对话表独立复算。'),
     'F2_accuracy_cost': dict(position='正文', title='Accuracy and input-length trade-offs',
         question='七种方法在准确率与输入成本之间如何取舍？',
         claim='两组实验的两个场景中，RuleRouter 的平均效用均最高；准确率和成本仍须分开观察。',
@@ -62,14 +62,14 @@ FIGURES = {
         filter='CTS minus fixed/RuleRouter; utility; pre=t0..149, post=t150..299',
         axes='x: mean utility difference; y: phase',
         interval='E1: published exploratory 95%; Qwen: descriptive means, no supplied intervals',
-        caption='每阶段仍为同一组 30 条对话，每条 150 题。E1 有探索性 95% 区间；千问仅有阶段均值，因此只画点。阶段间同时发生历史长度、学习状态和题型构成变化，不能将前后差异归因于单一机制。'),
+        caption='每阶段仍为同一组 30 条对话，每条 150 题。固定参照 fixed: stable=recent_short; abrupt=resolved_tfidf。E1 有探索性 95% 区间；千问仅有阶段均值，因此只画点。阶段间同时发生历史长度、学习状态和题型构成变化，不能将前后差异归因于单一机制。'),
     'A2_E2_query_selection': dict(position='附录', title='CTS arm choices by question type and feature setting',
         question='完整与常量特征下，CTS 对不同题型选择哪些上下文？',
         claim='按题型拆分的选臂比例补充解释特征消融，但不能独立证明收益机制。',
         sources={'E1': ['e2/default_arm_choice_by_query_summary.csv', 'e2/constant_features_arm_choice_by_query_summary.csv']},
         filter='method=LaplaceCTS; both scenarios, both question types, four arms, two variants',
         axes='x: conditional arm share (%); y: feature setting', interval='Descriptive dialogue-weighted shares; no intervals',
-        caption='每个场景和题型均有 30 条有效对话。先平均对话内算法种子，再对有效对话等权统计；不是将所有题目直接混合计数。题数和有效对话数保留在 CSV。比例沿用发布表，未从原始逐题轨迹独立重建。'),
+        caption='每个场景和题型均有 30 条有效对话。先平均对话内算法种子，再对有效对话等权统计；不是将所有题目直接混合计数。题数和有效对话数保留在 CSV。本制图入口读取发布比例；原始轨迹的独立核对由单独的归档复核脚本完成，并记录在复核回执中。'),
     'A3_Qwen_routing': dict(position='附录', title='Qwen replay: routing by scenario and phase',
         question='真实 API 回答器下，三种选择器在各阶段如何分配上下文？',
         claim='TS、CTS 和 RuleRouter 的选臂分布不同，比例变化须结合效用结果解释。',
@@ -83,15 +83,15 @@ FIGURES = {
         sources={'Qwen': ['full_answer_status.csv', 'full_methods.csv', 'full_summary.json']},
         filter='All four arms; correct/outdated/unknown/other; both scenarios',
         axes='x: response proportion (%); y: context arm', interval='Descriptive response counts; no intervals',
-        caption='每场景 30 条对话，每臂 9,000 个回答，四臂合计 72,000 个响应。分类为正确、旧值、UNKNOWN 和其他错误；这是回答评分分类，不是 HTTP/API 状态。算法回放复用这些响应，不增加调用次数。'),
-    'A5_Qwen_API_cost': dict(position='附录', title='Recorded API usage costs',
-        question='试点问题和整批实验实际记录了多少 API 使用费用？',
+        caption='每个场景有 30 条对话，每场景每臂分母为 30×300=9,000 个回答；两个场景、四个臂共 72,000 个响应。分类为正确、旧值、UNKNOWN 和其他错误；这是回答评分分类，不是 HTTP/API 状态。算法回放复用这些响应，不增加调用次数；3 次额外重试不计入回答分类分母。'),
+    'A5_Qwen_API_cost': dict(position='附录', title='Estimated API usage costs',
+        question='依据记录的 token 用量和实验单价，试点及整批实验的 API 费用估算是多少？',
         claim='API token/人民币成本与优化目标中的输入长度代理是不同量。',
         sources={'Qwen': ['pilot_question_cost.csv', 'full_execution_summary.json']},
-        filter='All 50 pilot questions, each four arms; recorded full-plus-pilot known/upper totals',
-        axes='left: pilot scenario and CNY per four-arm question; right: recorded total CNY',
+        filter='All 50 pilot questions, each four arms; usage-based full-plus-pilot estimates and reserve',
+        axes='left: pilot scenario and estimated CNY per four-arm question; right: estimated API cost (CNY)',
         interval='Descriptive observations and accounting upper bound, not a confidence interval',
-        caption='左图为试点 50 道问题、200 次调用，每场景 2 条对话、25 道问题，每点合计四臂费用。同一对话中的问题相关，不作为 50 个独立对话。右图为正式千问批次加试点的已知使用费用与含未知用量预留的上界，沿用 M4 记录，不是新的报价或统计区间。'),
+        caption='左图为试点 50 道问题、200 次调用，每场景 2 条对话、25 道问题，每点合计四臂估算费用。同一对话中的问题相关，不作为 50 个独立对话。右图为完整千问批次加试点的已知用量估算费用，以及含未知用量预留的核算上界。按记录的 token 用量和实验单价估算，最终费用以账户账单为准；预留上界不是统计置信区间。'),
     'A6_E1_cumulative': dict(position='附录', title='E1 cumulative paired utility differences',
         question='CTS 对各参照的累计效用差如何随题序变化？',
         claim='累计曲线展示过程差异；对固定臂的累计差不是理论 regret。',
@@ -99,7 +99,7 @@ FIGURES = {
         filter='All 300 question positions; CTS minus fixed, TS and RuleRouter; both scenarios',
         axes='x: completed questions (1..300); y: cumulative paired utility difference',
         interval='Published exploratory pointwise 95% bands; not simultaneous bands',
-        caption='每场景 30 条对话，先平均算法种子。两面板独立纵轴，虚线标出第 150 题。阴影为逐点 95% 区间，不能按整条曲线的同时覆盖概率解读；末点已与 300 倍对话级平均效用差核对。千问未提供对应过程表，本图仅展示 E1。'),
+        caption='每场景 30 条对话，先平均算法种子。固定参照 fixed: stable=recent_short; abrupt=resolved_tfidf。两面板独立纵轴，虚线标出第 150 题。阴影为逐点 95% 区间，不能按整条曲线的同时覆盖概率解读；末点已与 300 倍对话级平均效用差核对。千问未提供对应过程表，本图仅展示 E1。'),
 }
 
 
@@ -129,7 +129,7 @@ def build_figures(results):
         ax.set_yticks([0, 1], [f'{s}\nCTS - {LABELS[r]}' for s, r in zip(f.index, f.reference)])
         ax.set_ylim(1.6, -.6); ax.axvline(0, color='#64748B', ls=':')
         ax.set_xlabel('Paired mean utility difference'); ax.set_title(study)
-    finish(fig, FIGURES['F1_primary_effects']['title'], '97.5% percentile intervals: two primary scenarios within each study.\nDifferent dialogue seeds and primary references; do not pool the two studies.')
+    finish(fig, FIGURES['F1_primary_effects']['title'], '97.5% percentile intervals: two primary scenarios adjusted separately within each study.\nThese intervals do not provide 95% family coverage across all four contrasts. Different seeds and references.')
     figures['F1_primary_effects'] = fig
     fig, axes = plt.subplots(2, 2, figsize=(12, 8.5), sharex=True, sharey=True)
     for ax, (study, s) in zip(axes.flat, data.itertools.product(('E1', 'Qwen'), data.SCENES)):
@@ -178,7 +178,7 @@ def build_figures(results):
         ax.set_xlabel('CTS minus reference: utility')
     handles, labels = axes[0, 0].get_legend_handles_labels()
     fig.legend(handles, labels, loc='lower center', bbox_to_anchor=(.5, .09), ncol=2, frameon=False)
-    finish(fig, FIGURES['A1_phase_effects']['title'], 'Exploratory E1 intervals; Qwen phase intervals were not supplied and are not imputed.\nThe same dialogues appear in both phases. Phase differences do not identify a single causal switching effect.')
+    finish(fig, FIGURES['A1_phase_effects']['title'], 'Fixed: stable=recent_short; abrupt=resolved_tfidf. E1 intervals are exploratory; Qwen shows means only.\nThe same dialogues appear in both phases. Phase differences do not identify a single causal switching effect.')
     figures['A1_phase_effects'] = fig
     for name, is_query in [('A2_E2_query_selection', True), ('A3_Qwen_routing', False)]:
         fig, axes = plt.subplots(2, 2, figsize=(12, 7.5))
@@ -218,13 +218,13 @@ def build_figures(results):
         jitter = np.linspace(-.14, .14, len(f))
         axes[0].scatter(i+jitter, f.charged_cny, color=COLORS[i], alpha=.8, s=22)
     axes[0].set_xticks([0, 1], [f'{s}\n{len(pilot[pilot.scenario.eq(s)])} questions / {pilot[pilot.scenario.eq(s)].seed.nunique()} dialogues' for s in data.SCENES])
-    axes[0].set_ylabel('CNY per pilot question (four arms)'); axes[0].set_title('Pilot observations'); axes[0].ticklabel_format(axis='y', style='sci', scilimits=(0, 0))
+    axes[0].set_ylabel('Estimated CNY per pilot question (four arms)'); axes[0].set_title('Pilot usage estimates'); axes[0].ticklabel_format(axis='y', style='sci', scilimits=(0, 0))
     known = float(execution['confirmed_usage_cny']) + pilot.charged_cny.sum()
     upper = float(execution['spend_upper_cny'])
     bars = axes[1].bar(['Known usage', 'Including reserve'], [known, upper], color=[COLORS[0], COLORS[1]], width=.55)
     axes[1].bar_label(bars, labels=[f'{known:.7f}', f'{upper:.7f}'], padding=5, fontsize=9)
-    axes[1].set_ylim(0, upper*1.2); axes[1].set_ylabel('Total recorded CNY'); axes[1].set_title('Full run + pilot')
-    finish(fig, FIGURES['A5_Qwen_API_cost']['title'], 'Full run: 72,003 attempts for 72,000 successful responses; pilot: 200 requests.\nThe reserve is an accounting upper bound, not a confidence interval. CNY is separate from the utility cost proxy.', pilot=True)
+    axes[1].set_ylim(0, upper*1.2); axes[1].set_ylabel('Estimated API cost (CNY)'); axes[1].set_title('Full run + pilot')
+    finish(fig, FIGURES['A5_Qwen_API_cost']['title'], 'Estimated from recorded token usage and experiment unit prices; final charges follow the account bill.\nThe reserve is an accounting upper bound, not a confidence interval. Full: 72,003 attempts; pilot: 200 requests.', pilot=True)
     figures['A5_Qwen_API_cost'] = fig
     fig, axes = plt.subplots(1, 2, figsize=(12, 5.8))
     for ax, s in zip(axes, data.SCENES):
@@ -234,7 +234,7 @@ def build_figures(results):
         ax.axhline(0, color='#64748B', lw=.8); ax.axvline(150, color='#64748B', ls=':'); ax.set_title(s)
         ax.set_xlabel('Completed questions'); ax.set_ylabel('Cumulative paired utility difference')
     axes[0].legend(fontsize=9)
-    finish(fig, FIGURES['A6_E1_cumulative']['title'], 'Published exploratory pointwise 95% bands, not simultaneous bands. Separate panel scales.\nFixed-reference cumulative differences are not theoretical regret; Qwen trajectories are not included.')
+    finish(fig, FIGURES['A6_E1_cumulative']['title'], 'Fixed: stable=recent_short; abrupt=resolved_tfidf. Exploratory pointwise 95% bands, not simultaneous bands.\nSeparate panel scales. Fixed-reference cumulative differences are not theoretical regret; E1 only.')
     figures['A6_E1_cumulative'] = fig
     return figures, tables
 
@@ -261,11 +261,11 @@ def report_text(results):
               f'千问 abrupt 后半段 CTS 对 RuleRouter 的平均效用差为 {qpost.effect:+.6f}。目前仅有阶段均值，没有对应区间，因此 A1 只画点，不把这项结果写成显著优势；全程主比较仍为负。E1 的累计和分层区间是探索性逐点或组内区间，不能当作同时置信带。', '',
               '## API 响应和成本', '']
     ex = results['qwen_execution']; known = float(ex['confirmed_usage_cny']) + t['A5_Qwen_API_cost'].charged_cny.sum()
-    lines += [f'完整千问批次收齐 72,000 个四臂响应，用于 252,000 行算法回放；共有 72,003 次调用尝试。试点另有 200 次调用。已知使用费用合计 {known:.7f} 元，含未知用量预留的记录上界为 {float(ex["spend_upper_cny"]):.7f} 元。上界属于费用核算，不是统计置信区间。', '',
-              '回答表按正确、旧值、UNKNOWN 和其他错误分类；传输成功不等于答对。A4 保留所有类别。A5 的试点问题来自重复对话，每点为四臂合计费用；没有将 50 道问题当作 50 个独立对话。实际 token、延迟和费用保存在千问支持表中，与用于效用的输入长度代理分开。', '',
+    lines += [f'完整千问批次收齐 72,000 个四臂响应，用于 252,000 行算法回放；共有 72,003 次调用尝试。试点另有 200 次调用。按已知用量估算的费用合计 {known:.7f} 元，含未知用量预留的核算上界为 {float(ex["spend_upper_cny"]):.7f} 元。按记录的 token 用量和实验单价估算，最终费用以账户账单为准。预留上界不是统计置信区间。', '',
+              '回答表按正确、旧值、UNKNOWN 和其他错误分类；传输成功不等于答对。A4 每场景每臂的分母为 9,000，两场景四臂共 72,000；3 次额外重试不计入分母。A5 每个试点问题表示四臂合计估算费用；没有将 50 道问题当作 50 个独立对话。记录的 token、延迟和估算费用保存在千问支持表中，与用于效用的输入长度代理分开。', '',
               '## 核验范围与后续需求', '',
               f'已核对两份索引及其绑定的 {results["verification"]["bound_files"]} 个文件，检查完整对话/方法网格、效用公式、对话均值、配对差和数据来源绑定。从发布的对话级数据独立复算 E1 主比较、TS 对固定臂及两个直接比较的区间，也复算千问全部发布区间。千问导出只有十位有效数字，比较使用有界舍入容差。', '',
-              'E2/E3 区间和选臂比例沿用发布结果；已检查可由精简表复算的配对均值、分母和累计末点，未独立重建逐题轨迹。本地没有本批完整 ZIP，因此不能将哈希匹配或对话表核对记作原包验收、真值复核或模型评分复核。正式 E1 仍为 computed_pending_review。', '',
+              '本制图入口读取精简结果，核对配对均值、分母和累计末点；E2/E3 区间沿用发布值。原始 ZIP 的接收、E1 公开历史真值和所选臂对账、E2 选臂比例及 E3 过程均值重建由 m5_archive_review.py 单独执行，结果见随交接包提供的归档复核回执。仅运行制图命令不代表完成原包复核。正式 E1 的运行登记和人工签收状态由负责成员维护。', '',
               '对本次四组正文图和六组附录图，结论为“现有结果足够”，不申请新的 API 调用或实验。若要主张千问后半段显著优于 RuleRouter，则需先从现有归档导出对话级阶段指标及配对区间；若要比较回答器造成的效果，则需另行设计匹配对话实验，本批结果不作这种主张。E4–E7 保留原 n=3 开发来源，仅作历史探索材料。', '',
               '## AI 辅助与编辑记录', '',
               '代码、测试与文字初稿由 Codex 按用户要求协助生成；按 academic-humanizer 的要求核对证据和措辞。此次编辑明确了两组主参照、区间范围、负向结果、费用单位和研究边界，没有改变源表数值、引用或伪造人工签收。Fang Ruiyu 与 M3/M4 仍需理解并复核图型、统计口径和解释。slides 与视频未制作。', '']

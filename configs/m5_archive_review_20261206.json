@@ -1,0 +1,26 @@
+{
+  "schema": "m5-archive-review-v1",
+  "result_selection": "m5_results_20261204.json",
+  "archives": {
+    "e1": {
+      "name": "m4_e1_formal_20261203_v1.zip",
+      "sha256": "dc181664ac9016d0bba5086d4d8e849b5b2a6e1291b1f6528abc0b91738cf0d5",
+      "manifest": "m4_e1_formal_20261203_v1/manifest.json",
+      "manifest_sha256": "f8334a0b11118cf6a693a0f5227413779ae0d5f9dd594b11887178b03fc6ac1d",
+      "download_url": "https://github.com/EzzyTheKiddo/ARIN_7101_Final_Project/releases/download/m4-m5-experiment-archives-20261204/m4_e1_formal_20261203_v1.zip"
+    },
+    "supplement": {
+      "name": "M4_Experiments_Completion_20261203.zip",
+      "sha256": "8fb649631e9114f3b34e8016001fa855090e25bfdb8ca06b9f0dd8dcb3d37790",
+      "manifest": "package_manifest.json",
+      "download_url": "https://github.com/EzzyTheKiddo/ARIN_7101_Final_Project/releases/download/m4-m5-experiment-archives-20261204/M4_Experiments_Completion_20261203.zip"
+    },
+    "qwen": {
+      "name": "m4_qwen_experiment_20261204.zip",
+      "sha256": "58b737f3a9b5973dd1dfced6a9b6725a85b5de46276702ee50c699bdd9fd0302",
+      "manifest": "manifest.json",
+      "manifest_sha256": "5e239af99c5f7d1cce07522a1ae1d599166d8fcc0bf7429b694ba712d6931c39",
+      "download_url": "https://github.com/EzzyTheKiddo/ARIN_7101_Final_Project/releases/download/m4-m5-experiment-archives-20261204/m4_qwen_experiment_20261204.zip"
+    }
+  }
+}
