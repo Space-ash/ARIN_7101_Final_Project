@@ -5,7 +5,7 @@
 
 M4 已完成正式 E1 的 60 条对话，并核验正式效应和 E2、E3、A1–A7 补充分析。[实验报告、结果表与核验记录](deliverables/m4_experiment_results_20261203/README.md) · [千问补充实验与 M5 选图交接](deliverables/m4_m5_experiment_handoff_20261204/README.md) · [成员进度表](team_workspace/team_progress.csv) · [M4 正式执行与核验](docs/M4_FORMAL_WORKFLOW.md)
 
-M5 已接入正式 E1 与千问精简结果，提供 4 组正文候选图和 6 组附录图；成员研究复核待完成。[M5 运行与核验](docs/M5_RESULTS_WORKFLOW.md) · [选图与补分析回执](deliverables/M5_RESULTS_HANDOFF_20261204.md)
+M5 已提供 4 组正文候选图和 6 组附录图，并完成三包技术接收、指定范围逐题复核和图注修订；成员确认及 slides/视频待完成。[M5 运行与核验](docs/M5_RESULTS_WORKFLOW.md) · [本轮收尾回执](deliverables/M5_REVIEW_FOLLOWUP_20261206.md) · [原选图方案](deliverables/M5_RESULTS_HANDOFF_20261204.md)
 
 [M1–M5 交接验收指南](deliverables/M4_MEMBER_ACCEPTANCE_20261130.md) · [各成员交接包与完整原始归档](deliverables/m4_member_handoffs_20261130/README.md)
 
