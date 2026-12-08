@@ -102,7 +102,7 @@ class SetupTests(unittest.TestCase):
                 exec(ENV_SOURCE, {})
             argv = install.call_args.args[0]
             self.assertEqual(argv[:4], [self.ns["sys"].executable, "-m", "pip", "install"])
-            self.assertEqual(argv[-1], str(self.root / "requirements.txt"))
+            self.assertEqual(Path(argv[-1]).resolve(), (self.root / "requirements.txt").resolve())
             install.assert_called_once()
 
     def test_check_only_does_not_install(self):
