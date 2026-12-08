@@ -1,81 +1,71 @@
-# ARIN7101 · 小组研究任务工作本
-**[Release Notebook](ARIN7101_Context_Bandit_Release_Notebook.ipynb) 是任务脚手架，项目代码与结果评估由成员自行完成。** 第0节提供环境检查、统一目录初始化与通用保存工具。M3开发回放和核查见[交接记录](deliverables/M3_notes.md)。
+# 长对话中的贝叶斯自适应上下文选择
 
-目标：受控合成长对话中的贝叶斯上下文选择，研究正确性与输入成本取舍。无需真实LLM、外部数据或API密钥。
+*Bayesian Adaptive Context Selection for Long Conversations* · 香港大学 ARIN7101 Statistics in Artificial Intelligence · 第 16 组
 
-M4 已完成正式 E1 的 60 条对话，并核验正式效应和 E2、E3、A1–A7 补充分析。[实验报告、结果表与核验记录](deliverables/m4_experiment_results_20261203/README.md) · [千问补充实验与 M5 选图交接](deliverables/m4_m5_experiment_handoff_20261204/README.md) · [成员进度表](team_workspace/team_progress.csv) · [M4 正式执行与核验](docs/M4_FORMAL_WORKFLOW.md)
+“它现在用什么数据集？”和“P2 最新的截止日期是哪天？”出现在同一段聊天里，却可能需要读完全不同的消息。本项目研究一个具体问题：能否只根据当前问句、各策略的输入长度和以往答题反馈，学会为每一题选择上下文？
 
-M5 已提供 4 组正文候选图和 6 组附录图，并完成三包技术接收、指定范围逐题复核和图注修订；成员确认及 slides/视频待完成。[M5 运行与核验](docs/M5_RESULTS_WORKFLOW.md) · [本轮收尾回执](deliverables/M5_REVIEW_FOLLOWUP_20261206.md) · [原选图方案](deliverables/M5_RESULTS_HANDOFF_20261204.md)
+在 60 条留出合成对话上，利用问句特征的 Thompson Sampling（LaplaceCTS，简称 CTS）在稳定和突变场景的平均效用均超过开发集预选的固定策略。在稳定场景，收益主要来自答得更准。在突变场景，收益主要来自用更短的输入取得接近的正确率。[正式主效应](deliverables/m4_experiment_results_20261203/e1/primary_effects.csv) · [正确率与成本分解](deliverables/m4_experiment_results_20261203/e1/effect_decomposition.csv)
 
-[M1–M5 交接验收指南](deliverables/M4_MEMBER_ACCEPTANCE_20261130.md) · [各成员交接包与完整原始归档](deliverables/m4_member_handoffs_20261130/README.md)
+直接阅读结果可打开[正式实验报告](deliverables/m4_experiment_results_20261203/M4_Experiment_Results_Report_20261203.docx)。版本化源码和离线图表包见 [GitHub Release](https://github.com/Space-ash/ARIN_7101_Final_Project/releases/tag/v1.0.0)。
 
-2026-12-06，M4 新增 9,000 题的均衡离线 E1 扩充，并为原 E1 补上分组评价。四项主结果同时保留正确率、原成本效用、组间均衡得分和最弱组正确率。[实验结果与完整归档](deliverables/M4_GROUPED_EXPERIMENT_RESULTS_20261206.md) · [设计与指标](deliverables/M4_BALANCED_GROUPS_DESIGN_20261206.md)
+## 实验如何工作
 
-另一个独立任务已完成 M5 既有 E1/Qwen 图表包的技术、数值和 PNG 图文复核，24 项测试通过，留下两条非阻断文字建议；未调用模型 API。[M4 复核回执](deliverables/M4_M5_PACKAGE_REVIEW_20261206.md)
+1. **生成带版本的项目对话。** 每段对话涉及 6 个项目，每个项目有数据集、语言、评价指标和截止日期四类属性。问题可能用代词指向当前项目，也可能点名较早的项目。独立解析器从当时可见的历史重建最新值、证据消息和旧值，供评分和审计。
+2. **给同一道题构造四种上下文。** 短窗最多保留 3 条近期消息，正文预算为 128 个长度单位。长窗按 512 单位截取连续历史。两种 TF-IDF 检索分别使用原始问句和消解项目指代、归一化字段后的问句，各从前 8 个候选中按 256 单位预算装入消息。
+3. **根据反馈选策略。** 非上下文 TS 为每个策略维护一个 Beta 后验。CTS 为每个策略拟合逻辑回归，用 Laplace 近似抽样，特征包括截距、显式项目编号和代词 `its`。两者按抽样成功率减输入成本选臂，每轮只用所选臂的答题正误更新。四臂评分表让各策略能在同一段对话上回放。
+4. **按整段对话比较。** 每条对话含 300 题。稳定场景的近期题概率始终为 90%，突变场景在第 150 题后从 90% 降至 10%。单题效用为 `U = 答对指示值 − 完整输入长度 / 1024`。长度代理包括指令、格式、所选消息和问题。每种方法先在对话内平均两枚算法种子，再按场景对 30 条对话做配对 bootstrap。[方法原稿](ARIN7101_Methods_CN.md) · [实验设计](docs/EXPERIMENT_DESIGN.md)
 
-## 从哪里开始
-1. 读notebook共同范围与本人的M1–M5任务区间，在team_workspace/team_progress.csv认领。
-2. 在deliverables/Mx_notes.md写自己的理解、实现计划与测试设计，用自建微型案例开始编码。
-3. 按[协作流程](docs/TEAM_WORKFLOW.md)交付代码、测试、解释与证据，由接收人复核。
-4. 上游未完成时使用标为fixture的小输入独立工作；M4集成、冻结后才运行正式数据。
+## 主要结果
 
-Python 3.11/3.12，建立环境：
-    python -m venv .venv
+下表均为 **CTS 减去该行参照的平均效用**。正式 E1 使用确定性规则回答器。千问补充实验让真实模型回答另一批 60 条合成对话，两批各有 18,000 题。每项实验分别对两个场景的主比较校正区间。
 
-PowerShell激活：.\.venv\Scripts\Activate.ps1；macOS/Linux：source .venv/bin/activate。也可直接用环境里的Python。随后执行：
+| 回答器与参照 | 稳定场景 ΔU [区间] | 突变场景 ΔU [区间] |
+| --- | --- | --- |
+| E1，预选固定策略（稳定为短窗，突变为消解后检索） | +0.04494 [0.03749, 0.05266] | +0.05431 [0.04709, 0.06197] |
+| E1，TS（探索性对照） | +0.057 [0.049, 0.065] | +0.142 [0.126, 0.156] |
+| 千问，RuleRouter（主比较） | −0.03147 [−0.03466, −0.02826] | −0.02500 [−0.03172, −0.01774] |
+| 千问，TS（探索性对照） | +0.051 [0.044, 0.058] | +0.172 [0.158, 0.187] |
 
-    python -m pip install -r requirements.txt
-    python -m ipykernel install --user --name arin7101 --display-name "Python 3 (ARIN7101)"
-    python -m jupyter lab
+两项主比较使用 97.5% 校正区间，TS 对照使用探索性 95% 区间。E1 中，相对预选固定策略，CTS 在稳定场景的正确率高 6.03 个百分点，平均输入增加 15.77 单位。在突变场景，正确率低 0.41 个百分点，平均输入减少 59.82 单位。[E1 与 TS 的直接比较](deliverables/m4_experiment_results_20261203/e1/direct_comparisons.csv) · [千问比较表](deliverables/m4_qwen_experiment_20261204/full_effects.csv)
 
-打开release并选择该环境内核，依次运行“0 · 环境配置及路径约定”的两个代码单元。它会检查/补装requirements依赖（安装后须重启内核）、建立outputs的三个模式分区及本次run的六个目录，保存config/environment.json，并显示所有路径。默认MODE=development、RUN_ID=local_setup；实际实验换明确RUN_ID。重复初始化不覆盖文件，formal目录不允许复用。公共save_json/save_csv提供统一编码与防覆盖。之后成员再完成自己的研究接口与测试，未实现接口仍会报NotImplementedError。
+**问句线索何时有用？** 在原 E1 任务中，所有代词题的最新证据都落在短窗内，所有显式编号题的最新证据都落在短窗外。按问法选短窗或消解后检索的 RuleRouter 在 E1 和千问的两个场景都取得最高平均效用。在另设的均衡任务中，30 条新对话把问法与三种证据位置交叉配平。CTS 比 RuleRouter 正确率高 7.13 个百分点，计入更长输入后，效用差为 +0.01038。该任务中始终使用消解后检索的效用更高（0.36557，CTS 为 0.32137）。[均衡任务设计、分组结果与局限](deliverables/M4_GROUPED_EXPERIMENT_RESULTS_20261206.md)
 
-## 责任区间
-| 成员 | 自己实现与研究 | 接收人 |
-|---|---|---|
-| M1 / m1-* | 生成器、公开信息、真值核查与诊断 | M2/M4 |
-| M2 / m2-* | 四策略、回答器、成本、评价、反例 | M1/M3/M4 |
-| M3 / m3-* | TS/CTS、特征、后验核查、回放 | M4 |
-| M4 / m4-* | 开发选择、冻结、调度、统计、归档 | M3复核/M5 |
-| M5 / m5-* | 读取校验、可视化编码、解释、汇报 | 全组 |
+**增益出现在哪些阶段？** E2 将同一 CTS 的完整问句特征改为常量。完整特征使稳定和突变场景的平均效用分别高 0.055 和 0.193。E3 将对话分半，CTS 相对预选固定策略的效用优势在稳定场景由 0.031 增至 0.059，在突变场景由 0.062 降至 0.047。E2、E3 和统计补充 A1–A7 复用 E1 对话。E4–E7 的灵敏度实验每场景只有 3 条开发对话。结论限于上述合成任务、回答器和成本设定。[E2 消融表](deliverables/m4_experiment_results_20261203/e2/variant_effects.csv) · [E3 阶段表](deliverables/m4_experiment_results_20261203/e3/phase_effects.csv) · [开发实验](docs/EXPERIMENT_RESULTS_DEVELOPMENT_20261126.md)
 
-研究目标和接口界定边界；实现、测试案例、实验评估与结论不提供答案。各模块有步骤、输入输出、研究问题和验收方向。
+## 汇报与仓库文件对照
 
-## 目录与产物
-- 根目录release：唯一工作本，提交Git前清输出。
-- docs：协作、输出契约、脚手架检查范围；docs/proposal保留原计划背景，旧流程以当前文档为准。
-- team_workspace：人工进度、接口决策、正式尝试登记。
-- deliverables：个人研究记录、slides、提交清单；视频用链接。
-- scripts：清输出、结构/接口测试，以及 M4 开发探索、E1 分析、正式准备和冻结/运行工具；用法见 [M4 工作流](docs/M4_FORMAL_WORKFLOW.md)。
-- reference：原始可行性完整本，以及应要求保留的修改前完整release（ARIN7101_Context_Bandit_Release_v1_Complete_Reference.ipynb）；当前工作本不导入或执行。借鉴须注明来源和自己的理解/验证，复制运行不是个人贡献。
-- outputs/<mode>/<run_id>：第0节初始化data/tables/audit/config/figures/reports分区和环境记录，研究文件由成员实现后生成，Git忽略。详见[输出契约](docs/OUTPUT_CONTRACT.md)。
+| 汇报部分 | 可查阅的实现和成果 |
+| --- | --- |
+| M1 · Liu Zhuoyang · 对话与真值 | [主工作本](ARIN7101_Context_Bandit_Release_Notebook.ipynb)的 M1 单元实现生成器和真值审计。[6 条开发对话与 1,800 题审计](deliverables/m1_development_20261109) |
+| M2 · He Junchen · 上下文、回答与成本 | 主工作本 M2 单元实现四种策略和共享回答器。[十题逐臂审查与交接表](team_workspace/m2_handoff) · [正式 E1 与千问评分复核](deliverables/M2_RESULTS_REVIEW_20261206.md) |
+| M3 · Chan Chun Ki · TS 与 CTS | 主工作本 M3 单元实现选臂、后验更新与回放。[从逐题回放独立重建 420 行对话指标及主区间](deliverables/M3_FORMAL_E1_REVIEW_20261207.md) |
+| M4 · Huang Yifan · 实验与统计 | [正式 E1 与 E2/E3、A1–A7](deliverables/m4_experiment_results_20261203/README.md) · [千问实验](deliverables/m4_qwen_experiment_20261204/README.md) · [均衡任务数据表与图](deliverables/m4_grouped_results_20261206/README.md) |
+| M5 · Fang Ruiyu · 结果可视化 | [制图入口](scripts/m5_pipeline.py)、[数据源配置](configs/m5_results_20261204.json)与[制图说明](docs/M5_RESULTS_WORKFLOW.md)可重建 4 组正文图、6 组附录图及其来源表。 |
 
-M4 的开发、demo 和正式结果均有归档。完整逐题运行数据按仓库约定另行共享，Git 内保留报告、精简结果和核验记录。
+仓库包含精简结果、冻结配置和复核记录。逐题回放及原始回答可从团队的版本化归档下载，校验值见对应结果索引。M3 已独立复核正式 E1，运行登记保留团队记录的 `computed_pending_review` 状态。[原始 E1、补充分析与千问归档](https://github.com/EzzyTheKiddo/ARIN_7101_Final_Project/releases/tag/m4-m5-experiment-archives-20261204) · [正式运行登记](team_workspace/formal_runs.json)
 
-## 提交检查
-    python scripts/clean_notebook.py
-    python scripts/validate_release.py
+## 离线复现
 
-环境和路径工具的测试（在临时目录执行，不修改团队记录）：
+在仓库根目录使用 Python 3.11 或 3.12。macOS 和 Linux 可按下列命令建立环境，Windows PowerShell 使用 `.\.venv\Scripts\Activate.ps1` 激活。
 
-    python scripts/test_setup.py
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+```
 
-检查只验证格式、语法、任务分区、空输出，并报告待实现函数数量，**不证明算法正确或实验通过**。初始骨架可加 --expect-scaffold；成员开始实现后无需该选项通过。
+从已发布的 E1 与千问结果表复核统计量并生成图表，无需 API 密钥。解读和数据链接位于生成的 `outputs/m5_results/final_figures/index.html`。再次生成时请换用新的 `--render-id`。
 
-成员分支只改本人cell/说明；公共接口变化写team_workspace/interface_decisions.md并通知下游，M4顺序合并。Git提交源码和人工证据；完整run另行共享，登记commit/地址/校验和。
+```bash
+python scripts/m5_pipeline.py --source-run configs/m5_results_20261204.json --render-id final_figures
+```
 
-[变更说明](docs/RELEASE_NOTES.md) · [历史脚手架验证范围](docs/VALIDATION.md) · [当前进度与验证证据](project_progress_12.6.md)。成员最终验收和汇报待完成。
+检查工作本结构和 M1–M3 小样本接口，或运行完整离线回归套件：
 
-## M1–M3 接入自检（试用）
+```bash
+python scripts/validate_release.py
+python scripts/test_member_handoff.py --member all
+python -m unittest discover -s scripts -p 'test_*.py'
+```
 
-运行 `python scripts/test_member_handoff.py --member all`，或指定 `m1`、`m2`、`m3`。说明与限制见 [接入自检手册](docs/MEMBER_SMOKE_TESTS.md)。通过仅代表小型接口检查，不代替研究验证和人工验收。
-
-## 研究方法调研
-
-见 [调研文档库](docs/research/README.md)，包括 TS/CTS 效果、成本与统计不确定性的数学测评方法。
-
-具体实验测什么、控制什么、如何解释结果，见 [实验设计与数学评估说明](docs/EXPERIMENT_DESIGN.md)。
-
-分阶段代码入口、短对话检查、完整开发实验与已有归档分析命令，见 [实验代码运行说明](docs/EXPERIMENT_EXECUTION.md)。新入口不启动正式实验。
-
-完整开发实验E0–E7（含预算）及A1–A7的计算与归档已完成，见[逐项结果与解释](docs/EXPERIMENT_RESULTS_DEVELOPMENT_20261126.md)。每场景 3 条已见开发对话。正式 E1 每场景另有 30 条对话，见[结果交接](deliverables/m4_experiment_results_20261203/README.md)。
+需要从合成对话开始运行小规模实验，可使用[分阶段运行说明](docs/EXPERIMENT_EXECUTION.md)。复核完整正式归档时使用[正式运行与校验流程](docs/M4_FORMAL_WORKFLOW.md)。[历史参考工作本](reference/README.md)保留了早期实现和来源记录。
